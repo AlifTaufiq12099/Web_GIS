@@ -1,0 +1,235 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface font-body-md text-body-md text-on-surface antialiased;
+    margin: 0;
+    min-width: 320px;
+    overscroll-behavior: none;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  button,
+  select,
+  input {
+    font: inherit;
+  }
+
+  ::selection {
+    background: #86f2e4;
+    color: #00201d;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(15, 23, 42, 0.16);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(15, 23, 42, 0.28);
+  }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ---------- Leaflet base ---------- */
+.leaflet-container {
+  background: #e9eef4;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  z-index: 0;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.86) !important;
+  color: #45464d;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px !important;
+  padding: 2px 6px !important;
+  border-radius: 4px 0 0 0;
+  backdrop-filter: blur(6px);
+}
+
+.leaflet-control-attribution a {
+  color: #006a61;
+}
+
+.leaflet-control-scale-line {
+  background: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(15, 23, 42, 0.5) !important;
+  border-top: none !important;
+  color: #0b1c30;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 0 0 3px 3px;
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- Custom markers ---------- */
+.gs-marker-wrap {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.gs-marker {
+  position: relative;
+  width: 36px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+}
+
+.gs-marker__pin {
+  position: relative;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: var(--marker-color);
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.3);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.gs-marker__pin .material-symbols-outlined {
+  font-size: 18px;
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+.gs-marker__pin::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  bottom: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  background: var(--marker-color);
+  border-right: 2.5px solid #ffffff;
+  border-bottom: 2.5px solid #ffffff;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 1px;
+}
+
+.gs-marker:hover .gs-marker__pin,
+.gs-marker--active .gs-marker__pin {
+  transform: scale(1.12);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.38);
+}
+
+.gs-marker--active .gs-marker__pin {
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--marker-color) 22%, transparent),
+    0 6px 16px rgba(15, 23, 42, 0.38);
+}
+
+.gs-marker__badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: var(--badge-color);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+}
+
+.gs-area-label-wrap {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.gs-area-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--area-color) 88%, #ffffff);
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+}
+
+.gs-area-label--active {
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--area-color) 25%, transparent),
+    0 3px 10px rgba(15, 23, 42, 0.3);
+}
+
+.leaflet-tooltip.gs-tooltip {
+  background: #0b1c30;
+  color: #ffffff;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 8px;
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.45);
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.leaflet-tooltip-top.gs-tooltip::before {
+  border-top-color: #0b1c30;
+}
+
+.leaflet-tooltip.gs-tooltip .font-label-telemetry {
+  color: rgba(234, 241, 255, 0.65);
+}
+
+/* ---------- Utility ---------- */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

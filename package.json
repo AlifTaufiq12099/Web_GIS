@@ -1,0 +1,47 @@
+{
+  "name": "webgis",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c yellow,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:web": "vite",
+    "dev:api": "node server/index.mjs",
+    "start": "node server/index.mjs",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "prepare-data": "node scripts/prepare-data.mjs",
+    "prepare-walkability": "node scripts/prepare-walkability.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^2.0.0",
+    "multer": "^2.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "@types/leaflet.markercluster": "^1.5.6",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "adm-zip": "^0.6.1",
+    "autoprefixer": "^10.7.0",
+    "concurrently": "^10.0.7",
+    "fast-xml-parser": "^5.12.1",
+    "oxlint": "^1.94.0",
+    "playwright-core": "^1.65.1",
+    "postcss": "^8.5.33",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}
