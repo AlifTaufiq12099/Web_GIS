@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CRUD_ENABLED } from '../../data/config'
 import {
   CATEGORY_META,
   CONDITION_META,
@@ -198,14 +199,16 @@ function PointBody({ feature, onOpenPhoto }: { feature: SurveyFeature; onOpenPho
               Lihat Foto
             </button>
           )}
-          <Link
-            to={`/edit/${properties.id}`}
-            className="inline-flex items-center justify-center gap-1 rounded border border-surface-container-high px-2 py-1.5 font-body-sm text-[11px] text-on-surface transition-colors hover:bg-surface-container"
-            title="Edit data survei"
-            aria-label={`Edit ${properties.name}`}
-          >
-            <Icon name="edit" className="text-[15px]" />
-          </Link>
+          {CRUD_ENABLED && (
+            <Link
+              to={`/edit/${properties.id}`}
+              className="inline-flex items-center justify-center gap-1 rounded border border-surface-container-high px-2 py-1.5 font-body-sm text-[11px] text-on-surface transition-colors hover:bg-surface-container"
+              title="Edit data survei"
+              aria-label={`Edit ${properties.name}`}
+            >
+              <Icon name="edit" className="text-[15px]" />
+            </Link>
+          )}
           <a
             href={`https://www.google.com/maps?q=${lat},${lng}`}
             target="_blank"

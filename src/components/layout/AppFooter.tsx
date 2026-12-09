@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CRUD_ENABLED } from '../../data/config'
 
 export function AppFooter() {
   return (
@@ -12,9 +13,11 @@ export function AppFooter() {
           <span>CRS: WGS 84 / EPSG:4326</span>
         </div>
         <div className="flex items-center gap-space-md font-label-spatial text-label-spatial">
-          <Link to="/tambah" className="transition-colors hover:text-on-surface">
-            Tambah Data
-          </Link>
+          {CRUD_ENABLED && (
+            <Link to="/tambah" className="transition-colors hover:text-on-surface">
+              Tambah Data
+            </Link>
+          )}
           <Link to="/tentang" className="transition-colors hover:text-on-surface">
             Metodologi
           </Link>

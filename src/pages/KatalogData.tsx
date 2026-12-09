@@ -4,6 +4,7 @@ import { PhotoLightbox } from '../components/map/PhotoLightbox'
 import { CategoryIcon } from '../components/ui/CategoryIcon'
 import { Icon } from '../components/ui/Icon'
 import { deleteSite } from '../data/api'
+import { CRUD_ENABLED } from '../data/config'
 import {
   CATEGORY_KEYS,
   CATEGORY_META,
@@ -278,13 +279,15 @@ export function KatalogData() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-space-xs">
-            <Link
-              to="/tambah"
-              className="flex items-center gap-space-xs rounded-lg bg-primary px-space-md py-space-sm font-body-sm text-body-sm text-on-primary transition-colors hover:bg-primary-container"
-            >
-              <Icon name="add_location_alt" className="text-[16px]" />
-              <span>Tambah Data</span>
-            </Link>
+            {CRUD_ENABLED && (
+              <Link
+                to="/tambah"
+                className="flex items-center gap-space-xs rounded-lg bg-primary px-space-md py-space-sm font-body-sm text-body-sm text-on-primary transition-colors hover:bg-primary-container"
+              >
+                <Icon name="add_location_alt" className="text-[16px]" />
+                <span>Tambah Data</span>
+              </Link>
+            )}
             <button
               type="button"
               onClick={exportGeoJson}
@@ -763,27 +766,31 @@ export function KatalogData() {
                           >
                             <Icon name="my_location" className="text-[18px]" />
                           </button>
-                          <Link
-                            to={`/edit/${feature.properties.id}`}
-                            className="rounded-lg p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
-                            title="Edit data"
-                            aria-label={`Edit ${feature.properties.name}`}
-                          >
-                            <Icon name="edit" className="text-[18px]" />
-                          </Link>
-                          <button
-                            type="button"
-                            onClick={() => handleDelete(feature)}
-                            disabled={deletingCode === feature.properties.id}
-                            className="rounded-lg p-1.5 text-error transition-colors hover:bg-error-container disabled:opacity-50"
-                            title="Hapus data"
-                            aria-label={`Hapus ${feature.properties.name}`}
-                          >
-                            <Icon
-                              name={deletingCode === feature.properties.id ? 'progress_activity' : 'delete'}
-                              className={`text-[18px] ${deletingCode === feature.properties.id ? 'animate-spin' : ''}`}
-                            />
-                          </button>
+                          {CRUD_ENABLED && (
+                            <>
+                              <Link
+                                to={`/edit/${feature.properties.id}`}
+                                className="rounded-lg p-1.5 text-on-surface-variant transition-colors hover:bg-surface-container hover:text-on-surface"
+                                title="Edit data"
+                                aria-label={`Edit ${feature.properties.name}`}
+                              >
+                                <Icon name="edit" className="text-[18px]" />
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() => handleDelete(feature)}
+                                disabled={deletingCode === feature.properties.id}
+                                className="rounded-lg p-1.5 text-error transition-colors hover:bg-error-container disabled:opacity-50"
+                                title="Hapus data"
+                                aria-label={`Hapus ${feature.properties.name}`}
+                              >
+                                <Icon
+                                  name={deletingCode === feature.properties.id ? 'progress_activity' : 'delete'}
+                                  className={`text-[18px] ${deletingCode === feature.properties.id ? 'animate-spin' : ''}`}
+                                />
+                              </button>
+                            </>
+                          )}
                         </div>
                       </td>
                     </tr>

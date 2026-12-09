@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { CategoryIcon } from '../components/ui/CategoryIcon'
 import { Icon } from '../components/ui/Icon'
+import { CRUD_ENABLED } from '../data/config'
 import {
   CATEGORY_KEYS,
   CATEGORY_META,
@@ -230,13 +231,15 @@ export function Tentang() {
               <div><span className="text-on-surface-variant">$</span> npm run start</div>
             </div>
             <div className="mt-space-md flex flex-wrap gap-space-xs">
-              <Link
-                to="/tambah"
-                className="inline-flex items-center gap-1.5 rounded bg-primary px-3 py-2 font-body-sm text-[12px] font-semibold text-on-primary transition-colors hover:bg-primary-container"
-              >
-                <Icon name="add_location_alt" className="text-[16px]" />
-                Tambah Data
-              </Link>
+              {CRUD_ENABLED && (
+                <Link
+                  to="/tambah"
+                  className="inline-flex items-center gap-1.5 rounded bg-primary px-3 py-2 font-body-sm text-[12px] font-semibold text-on-primary transition-colors hover:bg-primary-container"
+                >
+                  <Icon name="add_location_alt" className="text-[16px]" />
+                  Tambah Data
+                </Link>
+              )}
               <Link
                 to="/peta"
                 className="inline-flex items-center gap-1.5 rounded border border-surface-container-high px-3 py-2 font-body-sm text-[12px] font-semibold text-on-surface transition-colors hover:bg-surface-container"

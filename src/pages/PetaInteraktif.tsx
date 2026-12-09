@@ -8,6 +8,7 @@ import { SurveyInspector, type InspectorSelection } from '../components/map/Surv
 import { BASEMAPS, type BasemapKey } from '../components/map/basemaps'
 import { Icon } from '../components/ui/Icon'
 import { CategoryIcon } from '../components/ui/CategoryIcon'
+import { CRUD_ENABLED } from '../data/config'
 import {
   CATEGORY_KEYS,
   CATEGORY_META,
@@ -557,16 +558,20 @@ export function PetaInteraktif() {
                 </span>
               </div>
               <div className="flex items-center gap-1 rounded-xl border border-surface-container bg-surface-container-lowest/90 p-1 shadow-sm backdrop-blur-md">
-                <Link
-                  to="/tambah"
-                  className="inline-flex h-7 items-center gap-1 rounded-lg bg-primary px-2 font-body-sm text-[11px] font-semibold text-on-primary transition-colors hover:bg-primary-container"
-                  title="Tambah data survei"
-                  aria-label="Tambah data survei"
-                >
-                  <Icon name="add_location_alt" className="text-[16px]" />
-                  <span className="hidden sm:inline">Tambah</span>
-                </Link>
-                <span className="h-5 w-px bg-surface-container-high" />
+                {CRUD_ENABLED && (
+                  <>
+                    <Link
+                      to="/tambah"
+                      className="inline-flex h-7 items-center gap-1 rounded-lg bg-primary px-2 font-body-sm text-[11px] font-semibold text-on-primary transition-colors hover:bg-primary-container"
+                      title="Tambah data survei"
+                      aria-label="Tambah data survei"
+                    >
+                      <Icon name="add_location_alt" className="text-[16px]" />
+                      <span className="hidden sm:inline">Tambah</span>
+                    </Link>
+                    <span className="h-5 w-px bg-surface-container-high" />
+                  </>
+                )}
                 <button
                   type="button"
                   onClick={() => map?.zoomIn()}
