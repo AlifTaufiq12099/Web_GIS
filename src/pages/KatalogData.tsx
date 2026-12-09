@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { PhotoLightbox } from '../components/map/PhotoLightbox'
 import { CategoryIcon } from '../components/ui/CategoryIcon'
 import { Icon } from '../components/ui/Icon'
+import { WalkabilitySummaryTable } from '../components/ui/WalkabilitySummaryTable'
 import { deleteSite } from '../data/api'
 import { useAuth } from '../data/auth'
 import {
@@ -83,7 +84,7 @@ function formatLengthMeters(value: number) {
 
 export function KatalogData() {
   const { isAdmin } = useAuth()
-  const { features, stats, loading, error, refresh } = useSurveyData()
+  const { features, areas, stats, loading, error, refresh } = useSurveyData()
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
 
@@ -518,6 +519,8 @@ export function KatalogData() {
             </div>
           </div>
         </div>
+
+        <WalkabilitySummaryTable areas={areas} loading={loading} compact />
 
         <div className="rounded-xl border border-surface-container-high/60 bg-surface-container-lowest">
           <div className="grid grid-cols-1 items-center gap-space-sm p-space-md md:grid-cols-12">

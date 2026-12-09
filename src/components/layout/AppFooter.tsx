@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../data/auth'
+import { PROJECT_IDENTITY } from '../../data/team'
 
 export function AppFooter() {
   const { isAdmin, username, logout } = useAuth()
@@ -8,9 +9,9 @@ export function AppFooter() {
     <footer className="w-full border-t border-surface-container-high/60 bg-surface-container-low">
       <div className="flex w-full flex-col items-center justify-between gap-space-md px-margin py-space-lg font-label-telemetry text-label-telemetry text-on-surface-variant md:flex-row">
         <div className="flex flex-wrap items-center justify-center gap-space-md text-center md:justify-start md:text-left">
-          <span>Sumber: SIG_K9.kmz + input lapangan — Pekanbaru 2026</span>
+          <span className="font-semibold text-on-surface">{PROJECT_IDENTITY}</span>
           <span className="text-outline-variant">•</span>
-          <span>Engine: Leaflet.js + SQLite</span>
+          <span>Sumber: SIG_K9.kmz + input lapangan — Pekanbaru 2026</span>
           <span className="text-outline-variant">•</span>
           <span>CRS: WGS 84 / EPSG:4326</span>
         </div>

@@ -208,8 +208,6 @@ export function PetaInteraktif() {
     if (bounds) map.flyToBounds(bounds, { padding: [48, 48], duration: 0.8 })
   }, [map, areas, classFilter, kawasanFilter, matchesKawasan])
 
-  const visibleCount = filteredFeatures.length + visibleLines.length + visibleAreas.length
-
   return (
     <div className="relative h-[calc(100vh-4rem)] w-full overflow-hidden bg-surface">
       <div className="relative flex h-full w-full">
@@ -637,12 +635,12 @@ export function PetaInteraktif() {
             <div className="pointer-events-auto flex items-center gap-2 whitespace-nowrap rounded-full border border-surface-container bg-surface-container-lowest/90 px-3 py-1.5 font-label-telemetry text-[10px] text-on-surface-variant shadow-sm backdrop-blur-md">
               <span className="flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-secondary" />
-                {visibleCount} objek tampil
+                {filteredFeatures.length} titik
               </span>
               <span className="hidden text-outline-variant sm:inline">·</span>
-              <span className="hidden sm:inline">{stats.lineCount} segmen</span>
+              <span className="hidden sm:inline">{visibleLines.length} segmen</span>
               <span className="hidden text-outline-variant sm:inline">·</span>
-              <span className="hidden sm:inline">{stats.areaCount} kawasan WI</span>
+              <span className="hidden sm:inline">{visibleAreas.length} kawasan WI</span>
               <span className="hidden text-outline-variant sm:inline">·</span>
               <span className="hidden sm:inline">{stats.photoCount} foto</span>
             </div>

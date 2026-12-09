@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { CategoryIcon } from '../components/ui/CategoryIcon'
 import { Icon } from '../components/ui/Icon'
 import { useAuth } from '../data/auth'
+import { PROJECT_IDENTITY, PROJECT_SUBTITLE, TEAM_MEMBERS } from '../data/team'
 import {
   CATEGORY_KEYS,
   CATEGORY_META,
@@ -249,6 +250,34 @@ export function Tentang() {
                 Jelajahi Peta
               </Link>
             </div>
+          </div>
+        </div>
+        <div className="rounded-xl border border-surface-container-high/60 bg-surface-container-lowest p-space-lg">
+          <div className="mb-space-md flex flex-col justify-between gap-space-xs sm:flex-row sm:items-center">
+            <div className="flex items-center gap-space-xs">
+              <Icon name="groups" className="text-[20px] text-secondary" />
+              <h2 className="font-headline-sm text-headline-sm font-semibold text-on-surface">Tim Pengembang</h2>
+            </div>
+            <span className="rounded bg-surface-container px-2 py-0.5 font-label-telemetry text-[10px] text-on-surface-variant">
+              {PROJECT_IDENTITY} · {PROJECT_SUBTITLE}
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-space-sm sm:grid-cols-2 lg:grid-cols-4">
+            {TEAM_MEMBERS.map((member) => (
+              <div
+                key={`${member.name}-${member.nim}`}
+                className="flex items-start gap-space-sm rounded-lg border border-surface-container bg-surface-container-low/50 p-space-md"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-container text-secondary">
+                  <Icon name="person" className="text-[18px]" filled />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate font-headline-sm text-[13px] font-semibold text-on-surface">{member.name}</p>
+                  <p className="font-label-telemetry text-[11px] font-medium text-secondary">NIM {member.nim}</p>
+                  <p className="mt-0.5 font-body-sm text-[11px] text-on-surface-variant">{member.role}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
