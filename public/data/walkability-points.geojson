@@ -1,0 +1,1538 @@
+{
+  "type": "FeatureCollection",
+  "name": "Walkability Pekanbaru - Titik",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "generatedAt": "2026-12-05T05:10:04.123Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "HLT-20",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.44745145037385,
+          0.5328198671723948
+        ]
+      },
+      "properties": {
+        "id": "HLT-20",
+        "name": "HALTE BRKSYARIAH SAMRATULANGI",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "kode": "K1",
+        "kawasan": "Sudirman - Mal Pekanbaru",
+        "kawasanKode": "K1",
+        "kondisi": "Layak",
+        "nilaiWi": 69,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Halte modern beratap lebar, tiang berlapis panel, lantai beton terawat. Tidak tampak kerusakan.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k1/halte-brksyariah-samratulangi.webp",
+            "thumb": "/foto-survei/k1/thumbs/halte-brksyariah-samratulangi.webp",
+            "sourcePhoto": "K1/HALTE BRKSYARIAH SAMRATULANGI.jpg"
+          },
+          {
+            "photo": "/foto-survei/k1/1-halte-brksyariah-samratulangi.webp",
+            "thumb": "/foto-survei/k1/thumbs/1-halte-brksyariah-samratulangi.webp",
+            "sourcePhoto": "K1/1_HALTE BRKSYARIAH SAMRATULANGI.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k1/halte-brksyariah-samratulangi.webp",
+        "thumb": "/foto-survei/k1/thumbs/halte-brksyariah-samratulangi.webp",
+        "sourcePhoto": "K1/HALTE BRKSYARIAH SAMRATULANGI.jpg",
+        "timestamp": "2026-12-04T08:40:13+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-21",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.44766798517782,
+          0.5320487414020906
+        ]
+      },
+      "properties": {
+        "id": "HLT-21",
+        "name": "HALTE MAL PEKANBARU",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "kode": "K1",
+        "kawasan": "Sudirman - Mal Pekanbaru",
+        "kawasanKode": "K1",
+        "kondisi": "Layak",
+        "nilaiWi": 69,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Halte modern dengan tiang penanda Bus Stop dan pagar besi pada peron. Trotoar di depannya berubin. Ada perancah proyek di bangunan sekitar.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k1/halte-mal-pekanbaru.webp",
+            "thumb": "/foto-survei/k1/thumbs/halte-mal-pekanbaru.webp",
+            "sourcePhoto": "K1/HALTE MAL PEKANBARU.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k1/halte-mal-pekanbaru.webp",
+        "thumb": "/foto-survei/k1/thumbs/halte-mal-pekanbaru.webp",
+        "sourcePhoto": "K1/HALTE MAL PEKANBARU.jpg",
+        "timestamp": "2026-12-04T08:47:44+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JMB-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.44771235737987,
+          0.5284441587625817
+        ]
+      },
+      "properties": {
+        "id": "JMB-03",
+        "name": "JEMBATAN KAWASAN MP",
+        "category": "jembatan",
+        "categoryLabel": "Jembatan Penyeberangan",
+        "kode": "K1",
+        "kawasan": "Sudirman - Mal Pekanbaru",
+        "kawasanKode": "K1",
+        "kondisi": "Cukup",
+        "nilaiWi": 69,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 1,
+          "k2": 1,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "JPO beratap dengan pagar jaring, jalur lurus dan lebar cukup. Sebagian papan lantai terkelupas dan lapuk. Naik lewat tangga, ramp tidak terlihat.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k1/jembatan-kawasan-mp.webp",
+            "thumb": "/foto-survei/k1/thumbs/jembatan-kawasan-mp.webp",
+            "sourcePhoto": "K1/JEMBATAN KAWASAN MP.jpg"
+          },
+          {
+            "photo": "/foto-survei/k1/jembatan-kawasan-mp-1.webp",
+            "thumb": "/foto-survei/k1/thumbs/jembatan-kawasan-mp-1.webp",
+            "sourcePhoto": "K1/JEMBATAN KAWASAN MP (1).jpg"
+          }
+        ],
+        "photo": "/foto-survei/k1/jembatan-kawasan-mp.webp",
+        "thumb": "/foto-survei/k1/thumbs/jembatan-kawasan-mp.webp",
+        "sourcePhoto": "K1/JEMBATAN KAWASAN MP.jpg",
+        "timestamp": "2026-12-04T09:17:06+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TRT-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.44787571142068,
+          0.5321759608983888
+        ]
+      },
+      "properties": {
+        "id": "TRT-04",
+        "name": "TROTOAR MAL PEKANBARU",
+        "category": "trotoar",
+        "categoryLabel": "Trotoar",
+        "kode": "K1",
+        "kawasan": "Sudirman - Mal Pekanbaru",
+        "kawasanKode": "K1",
+        "kondisi": "Cukup",
+        "nilaiWi": 69,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 1,
+          "k2": 1,
+          "k3": 1,
+          "k4": 1
+        },
+        "total": 4,
+        "description": "Trotoar berubin lebar dengan strip hitam dan ubin pemandu kuning. Banyak ubin retak dan pecah, ada bekas perbaikan di tepi dekat jalan.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k1/tanda-tempat-1.webp",
+            "thumb": "/foto-survei/k1/thumbs/tanda-tempat-1.webp",
+            "sourcePhoto": "K1/Tanda tempat 1.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k1/tanda-tempat-1.webp",
+        "thumb": "/foto-survei/k1/thumbs/tanda-tempat-1.webp",
+        "sourcePhoto": "K1/Tanda tempat 1.jpg",
+        "timestamp": "2026-12-04T08:52:15+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TRT-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.44767917859227,
+          0.5304669033747792
+        ]
+      },
+      "properties": {
+        "id": "TRT-05",
+        "name": "TROTOAR MP 2",
+        "category": "trotoar",
+        "categoryLabel": "Trotoar",
+        "kode": "K1",
+        "kawasan": "Sudirman - Mal Pekanbaru",
+        "kawasanKode": "K1",
+        "kondisi": "Cukup",
+        "nilaiWi": 69,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 1,
+          "k2": 1,
+          "k3": 1,
+          "k4": 1
+        },
+        "total": 4,
+        "description": "Trotoar berubin menerus dengan ubin pemandu. Sebagian jalur terhalang perancah, kursi, dan pot. Tepi trotoar di sisi jalan retak dan terkelupas.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k1/trotoar-sudirman.webp",
+            "thumb": "/foto-survei/k1/thumbs/trotoar-sudirman.webp",
+            "sourcePhoto": "K1/TROTOAR SUDIRMAN.jpg"
+          },
+          {
+            "photo": "/foto-survei/k1/trotoar-halte-mp-ke-jpo.webp",
+            "thumb": "/foto-survei/k1/thumbs/trotoar-halte-mp-ke-jpo.webp",
+            "sourcePhoto": "K1/TROTOAR HALTE MP KE JPO.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k1/trotoar-sudirman.webp",
+        "thumb": "/foto-survei/k1/thumbs/trotoar-sudirman.webp",
+        "sourcePhoto": "K1/TROTOAR SUDIRMAN.jpg",
+        "timestamp": "2026-12-04T09:07:20+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45250091865829,
+          0.5233377487578033
+        ]
+      },
+      "properties": {
+        "id": "ZBR-06",
+        "name": "ZEBRA CROSS RSUD DIPO",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K3",
+        "kawasan": "Diponegoro",
+        "kawasanKode": "K3",
+        "kondisi": "Layak",
+        "nilaiWi": 60,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Marka putih tebal dan jelas. Rambu dan lampu tidak terlihat.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k3/zebra-cross-rsud-dipo.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-rsud-dipo.webp",
+            "sourcePhoto": "K1/ZEBRA CROSS RSUD DIPO.jpg"
+          },
+          {
+            "photo": "/foto-survei/k3/zebra-cross-dipo-rsud.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-dipo-rsud.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS DIPO RSUD.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k3/zebra-cross-rsud-dipo.webp",
+        "thumb": "/foto-survei/k3/thumbs/zebra-cross-rsud-dipo.webp",
+        "sourcePhoto": "K1/ZEBRA CROSS RSUD DIPO.jpg",
+        "timestamp": "2026-12-04T11:13:35+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45579780924369,
+          0.5103987427978292
+        ]
+      },
+      "properties": {
+        "id": "ZBR-07",
+        "name": "ZEBRA CROSS SMK 2",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K4",
+        "kawasan": "Gobah",
+        "kawasanKode": "K4",
+        "kondisi": "Layak",
+        "nilaiWi": 42,
+        "kelasWi": "Rendah",
+        "skor": {
+          "k1": 2,
+          "k2": 1,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 4,
+        "description": "Marka putih tebal dan jelas di depan sekolah. Ada rambu penyeberangan di sisi jalan. Lampu tidak terlihat.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k4/zebra-cross-smk-2.webp",
+            "thumb": "/foto-survei/k4/thumbs/zebra-cross-smk-2.webp",
+            "sourcePhoto": "K1/ZEBRA CROSS SMK 2.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k4/zebra-cross-smk-2.webp",
+        "thumb": "/foto-survei/k4/thumbs/zebra-cross-smk-2.webp",
+        "sourcePhoto": "K1/ZEBRA CROSS SMK 2.jpg",
+        "timestamp": "2026-12-04T10:11:11+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-22",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45003872728925,
+          0.526616916962621
+        ]
+      },
+      "properties": {
+        "id": "HLT-22",
+        "name": "HALTE MASJID AGUNG",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Cukup",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 1,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 2,
+        "description": "Halte beratap baja, cat biru mulai kusam, peron kecil dengan undakan. Tempat duduk tidak terlihat jelas.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/halte-masjid-agung.webp",
+            "thumb": "/foto-survei/k2/thumbs/halte-masjid-agung.webp",
+            "sourcePhoto": "K2/HALTE MASJID AGUNG.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/halte-masjid-agung.webp",
+        "thumb": "/foto-survei/k2/thumbs/halte-masjid-agung.webp",
+        "sourcePhoto": "K2/HALTE MASJID AGUNG.jpg",
+        "timestamp": "2026-12-04T09:36:29+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-23",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45100785823146,
+          0.5252858542134871
+        ]
+      },
+      "properties": {
+        "id": "HLT-23",
+        "name": "HALTE RSUD 2",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Cukup",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 1,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 2,
+        "description": "Halte beratap baja, atap bernoda dan berkarat, dinding di belakangnya penuh coretan. Struktur masih berdiri.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/halte-masjid-agung-1.webp",
+            "thumb": "/foto-survei/k2/thumbs/halte-masjid-agung-1.webp",
+            "sourcePhoto": "K2/HALTE MASJID AGUNG (1).jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/halte-masjid-agung-1.webp",
+        "thumb": "/foto-survei/k2/thumbs/halte-masjid-agung-1.webp",
+        "sourcePhoto": "K2/HALTE MASJID AGUNG (1).jpg",
+        "timestamp": "2026-12-04T00:00:00+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-24",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45105714327673,
+          0.5252148471572755
+        ]
+      },
+      "properties": {
+        "id": "HLT-24",
+        "name": "HALTE RSUD 1",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Tidak Layak",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 0,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 1,
+        "description": "Halte tua tertutup tanaman merambat, atap kusam, dinding penuh coretan, lantai kotor dan tidak terawat.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/halte-rsud.webp",
+            "thumb": "/foto-survei/k2/thumbs/halte-rsud.webp",
+            "sourcePhoto": "K2/HALTE RSUD.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/halte-rsud.webp",
+        "thumb": "/foto-survei/k2/thumbs/halte-rsud.webp",
+        "sourcePhoto": "K2/HALTE RSUD.jpg",
+        "timestamp": "2026-12-04T00:00:00+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-25",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4537661275726,
+          0.5268138588063684
+        ]
+      },
+      "properties": {
+        "id": "HLT-25",
+        "name": "HALTE SMP 5 - ANNUR",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Cukup",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 0,
+          "k4": 0
+        },
+        "total": 2,
+        "description": "Halte beratap biru berdiri baik, tapi di trotoar depannya ada lubang saluran terbuka tanpa penutup. Ada rambu dilarang parkir di sampingnya.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/halte-smp-5-annur.webp",
+            "thumb": "/foto-survei/k2/thumbs/halte-smp-5-annur.webp",
+            "sourcePhoto": "K2/HALTE SMP 5 - ANNUR.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/halte-smp-5-annur.webp",
+        "thumb": "/foto-survei/k2/thumbs/halte-smp-5-annur.webp",
+        "sourcePhoto": "K2/HALTE SMP 5 - ANNUR.jpg",
+        "timestamp": "2026-12-04T09:30:23+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LNN-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45026451610771,
+          0.5281826391867022
+        ]
+      },
+      "properties": {
+        "id": "LNN-01",
+        "name": "JALAN PERBAIKAN",
+        "category": "lainnya",
+        "categoryLabel": "Lainnya",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Tidak Layak",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 0,
+          "k2": 0,
+          "k3": 0,
+          "k4": 0
+        },
+        "total": 0,
+        "description": "Jalan sedang diperbaiki, permukaan terkelupas, truk proyek di badan jalan. Mengganggu pejalan kaki dan kendaraan.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/tanda-tempat-1.webp",
+            "thumb": "/foto-survei/k2/thumbs/tanda-tempat-1.webp",
+            "sourcePhoto": "K2/Tanda tempat 1.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/tanda-tempat-1.webp",
+        "thumb": "/foto-survei/k2/thumbs/tanda-tempat-1.webp",
+        "sourcePhoto": "K2/Tanda tempat 1.jpg",
+        "timestamp": "2026-12-04T09:40:46+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TRT-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45352695317375,
+          0.5258312743553044
+        ]
+      },
+      "properties": {
+        "id": "TRT-06",
+        "name": "TROTOAR MASJID AGUNG ANNUR",
+        "category": "trotoar",
+        "categoryLabel": "Trotoar",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Layak",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 2,
+          "k2": 1,
+          "k3": 1,
+          "k4": 1
+        },
+        "total": 5,
+        "description": "Trotoar paving rata dan lebar dengan ubin pemandu kuning, bangku beton, dan pohon peneduh. Terawat.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/trortoar-masjid-agung-annur.webp",
+            "thumb": "/foto-survei/k2/thumbs/trortoar-masjid-agung-annur.webp",
+            "sourcePhoto": "K2/TRORTOAR MASJID AGUNG ANNUR.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/trortoar-masjid-agung-annur.webp",
+        "thumb": "/foto-survei/k2/thumbs/trortoar-masjid-agung-annur.webp",
+        "sourcePhoto": "K2/TRORTOAR MASJID AGUNG ANNUR.jpg",
+        "timestamp": "2026-12-04T00:00:00+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-08",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45352675318713,
+          0.5263740792053911
+        ]
+      },
+      "properties": {
+        "id": "ZBR-08",
+        "name": "ZEBRA CROSS SMP 1- ANNUR",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Layak",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Marka putih tegas dan rata di depan sekolah. Rambu dan lampu tidak terlihat.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/zebra-croass-smp-1-annur.webp",
+            "thumb": "/foto-survei/k2/thumbs/zebra-croass-smp-1-annur.webp",
+            "sourcePhoto": "K2/ZEBRA CROASS SMP 1 - ANNUR.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/zebra-croass-smp-1-annur.webp",
+        "thumb": "/foto-survei/k2/thumbs/zebra-croass-smp-1-annur.webp",
+        "sourcePhoto": "K2/ZEBRA CROASS SMP 1 - ANNUR.jpg",
+        "timestamp": "2026-12-04T00:00:00+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45009747565358,
+          0.5265587260538733
+        ]
+      },
+      "properties": {
+        "id": "ZBR-09",
+        "name": "ZEBRA CROSS MASJID AGUNG 1",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Tidak Layak",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 1,
+          "k2": 0,
+          "k3": 0,
+          "k4": 0
+        },
+        "total": 1,
+        "description": "Marka putih aus dan tidak rata. Mobil terparkir menutupi sebagian zebra cross.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/zebra-cross-masjid-agung.webp",
+            "thumb": "/foto-survei/k2/thumbs/zebra-cross-masjid-agung.webp",
+            "sourcePhoto": "K2/ZEBRA CROSS MASJID AGUNG.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/zebra-cross-masjid-agung.webp",
+        "thumb": "/foto-survei/k2/thumbs/zebra-cross-masjid-agung.webp",
+        "sourcePhoto": "K2/ZEBRA CROSS MASJID AGUNG.jpg",
+        "timestamp": "2026-12-04T00:00:00+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45009487616078,
+          0.5274036548641063
+        ]
+      },
+      "properties": {
+        "id": "ZBR-10",
+        "name": "ZEBRA CROSS MASJID AGUNG 2",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Cukup",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 1,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 2,
+        "description": "Marka putih mulai aus dan tidak rata, satu garis sebagian pudar. Kabel semrawut dan gerobak di sisi jalan. Tanpa rambu atau lampu.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/zebra-cross-masjid-agung-2.webp",
+            "thumb": "/foto-survei/k2/thumbs/zebra-cross-masjid-agung-2.webp",
+            "sourcePhoto": "K2/ZEBRA CROSS MASJID AGUNG 2.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/zebra-cross-masjid-agung-2.webp",
+        "thumb": "/foto-survei/k2/thumbs/zebra-cross-masjid-agung-2.webp",
+        "sourcePhoto": "K2/ZEBRA CROSS MASJID AGUNG 2.jpg",
+        "timestamp": "2026-12-04T09:39:30+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-11",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45150927372217,
+          0.5253110962911649
+        ]
+      },
+      "properties": {
+        "id": "ZBR-11",
+        "name": "ZEBRA CROSS RSUD",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Tidak Layak",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 0,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 1,
+        "description": "Marka putih retak dan terkelupas, banyak bagian pudar. Pedagang kaki lima di sisi jalan dekat zebra cross.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/zebra-cross-rsud.webp",
+            "thumb": "/foto-survei/k2/thumbs/zebra-cross-rsud.webp",
+            "sourcePhoto": "K2/ZEBRA CROSS RSUD.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/zebra-cross-rsud.webp",
+        "thumb": "/foto-survei/k2/thumbs/zebra-cross-rsud.webp",
+        "sourcePhoto": "K2/ZEBRA CROSS RSUD.jpg",
+        "timestamp": "2026-12-04T09:50:06+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45354149560427,
+          0.5258780542424649
+        ]
+      },
+      "properties": {
+        "id": "ZBR-12",
+        "name": "ZEBRA CROSS SMAN 1- ANNUR",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Layak",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Marka putih tebal dan jelas, jalan di sekitarnya baik. Rambu dan lampu tidak terlihat.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/zebra-cross-sman-1-annur.webp",
+            "thumb": "/foto-survei/k2/thumbs/zebra-cross-sman-1-annur.webp",
+            "sourcePhoto": "K2/ZEBRA CROSS SMAN 1 - ANNUR.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/zebra-cross-sman-1-annur.webp",
+        "thumb": "/foto-survei/k2/thumbs/zebra-cross-sman-1-annur.webp",
+        "sourcePhoto": "K2/ZEBRA CROSS SMAN 1 - ANNUR.jpg",
+        "timestamp": "2026-12-04T09:33:39+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-13",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45351972402436,
+          0.5268891136626793
+        ]
+      },
+      "properties": {
+        "id": "ZBR-13",
+        "name": "ZEBRA CROSS SMP 5- ANNUR",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K2",
+        "kawasan": "Masjid Agung An-Nur",
+        "kawasanKode": "K2",
+        "kondisi": "Layak",
+        "nilaiWi": 72,
+        "kelasWi": "Tinggi",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Marka putih jelas dan rata di depan sekolah. Ujung seberang berupa paving, ramp tidak terlihat jelas.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k2/zebra-cross-smp-5-annur.webp",
+            "thumb": "/foto-survei/k2/thumbs/zebra-cross-smp-5-annur.webp",
+            "sourcePhoto": "K2/ZEBRA CROSS SMP 5 - ANNUR.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k2/zebra-cross-smp-5-annur.webp",
+        "thumb": "/foto-survei/k2/thumbs/zebra-cross-smp-5-annur.webp",
+        "sourcePhoto": "K2/ZEBRA CROSS SMP 5 - ANNUR.jpg",
+        "timestamp": "2026-12-04T09:27:47+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-26",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45224038796741,
+          0.5113203753696113
+        ]
+      },
+      "properties": {
+        "id": "HLT-26",
+        "name": "HALTE MAN MODEL",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "kode": "K3",
+        "kawasan": "Diponegoro",
+        "kawasanKode": "K3",
+        "kondisi": "Cukup",
+        "nilaiWi": 60,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 1,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 2,
+        "description": "Halte beratap baja berkarat dan kusam, dinding belakang penuh coretan, peron kecil. Masih bisa dipakai berteduh.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k3/halte-man-model.webp",
+            "thumb": "/foto-survei/k3/thumbs/halte-man-model.webp",
+            "sourcePhoto": "K3/HALTE MAN MODEL.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k3/halte-man-model.webp",
+        "thumb": "/foto-survei/k3/thumbs/halte-man-model.webp",
+        "sourcePhoto": "K3/HALTE MAN MODEL.jpg",
+        "timestamp": "2026-12-04T10:05:35+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-14",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4521810510535,
+          0.5156270230954899
+        ]
+      },
+      "properties": {
+        "id": "ZBR-14",
+        "name": "ZEBRA CROSS ARYADUTA",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K3",
+        "kawasan": "Diponegoro",
+        "kawasanKode": "K3",
+        "kondisi": "Layak",
+        "nilaiWi": 60,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Marka putih tebal, rapi, dan jelas. Rambu dan lampu tidak terlihat.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k3/zebra-cross-aryaduta.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-aryaduta.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS ARYADUTA.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k3/zebra-cross-aryaduta.webp",
+        "thumb": "/foto-survei/k3/thumbs/zebra-cross-aryaduta.webp",
+        "sourcePhoto": "K3/ZEBRA CROSS ARYADUTA.jpg",
+        "timestamp": "2026-12-04T11:22:16+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-15",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45224992515716,
+          0.5176149561664242
+        ]
+      },
+      "properties": {
+        "id": "ZBR-15",
+        "name": "ZEBRA CROSS GAJAH MADA 1",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K3",
+        "kawasan": "Diponegoro",
+        "kawasanKode": "K3",
+        "kondisi": "Cukup",
+        "nilaiWi": 60,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 1,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 2,
+        "description": "Marka zebra cross tampak tipis.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k3/zebra-cross-gajah-mada-1.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-gajah-mada-1.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS GAJAH MADA 1.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k3/zebra-cross-gajah-mada-1.webp",
+        "thumb": "/foto-survei/k3/thumbs/zebra-cross-gajah-mada-1.webp",
+        "sourcePhoto": "K3/ZEBRA CROSS GAJAH MADA 1.jpg",
+        "timestamp": "2026-12-04T11:18:00+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-16",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45224143237985,
+          0.5174988973358291
+        ]
+      },
+      "properties": {
+        "id": "ZBR-16",
+        "name": "ZEBRA CROSS GAJAH MADA 2",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K3",
+        "kawasan": "Diponegoro",
+        "kawasanKode": "K3",
+        "kondisi": "Cukup",
+        "nilaiWi": 60,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 1,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 2,
+        "description": "Marka zebra tampak tipis dan kurang jelas. Perempatan ramai kendaraan.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k3/zebra-cross-gajah-mada-2.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-gajah-mada-2.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS GAJAH MADA 2.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k3/zebra-cross-gajah-mada-2.webp",
+        "thumb": "/foto-survei/k3/thumbs/zebra-cross-gajah-mada-2.webp",
+        "sourcePhoto": "K3/ZEBRA CROSS GAJAH MADA 2.jpg",
+        "timestamp": "2026-12-04T11:18:25+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4524513180808,
+          0.517618674089131
+        ]
+      },
+      "properties": {
+        "id": "ZBR-17",
+        "name": "ZEBRA CROSS KANTOR GUBERNUR",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K3",
+        "kawasan": "Diponegoro",
+        "kawasanKode": "K3",
+        "kondisi": "Layak",
+        "nilaiWi": 60,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Marka putih tebal dan jelas.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k3/zebra-cross-kantor-gubernur.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-kantor-gubernur.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS KANTOR GUBERNUR.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k3/zebra-cross-kantor-gubernur.webp",
+        "thumb": "/foto-survei/k3/thumbs/zebra-cross-kantor-gubernur.webp",
+        "sourcePhoto": "K3/ZEBRA CROSS KANTOR GUBERNUR.jpg",
+        "timestamp": "2026-12-04T11:04:25+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-18",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45229957425681,
+          0.5174297763185041
+        ]
+      },
+      "properties": {
+        "id": "ZBR-18",
+        "name": "ZEBRA CROSS LAMPU MERAH DIPO 2",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K3",
+        "kawasan": "Diponegoro",
+        "kawasanKode": "K3",
+        "kondisi": "Layak",
+        "nilaiWi": 60,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 2,
+          "k2": 1,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 4,
+        "description": "Ada lampu lalu lintas di simpang. Zebra cross terlihat di depan kendaraan yang berhenti, sebagian tertutup motor.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k3/zebra-cross-lampu-merah-dipo-2.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-lampu-merah-dipo-2.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS LAMPU MERAH DIPO 2.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k3/zebra-cross-lampu-merah-dipo-2.webp",
+        "thumb": "/foto-survei/k3/thumbs/zebra-cross-lampu-merah-dipo-2.webp",
+        "sourcePhoto": "K3/ZEBRA CROSS LAMPU MERAH DIPO 2.jpg",
+        "timestamp": "2026-12-04T19:24:46+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-19",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45230691757824,
+          0.5176598955937377
+        ]
+      },
+      "properties": {
+        "id": "ZBR-19",
+        "name": "ZEBRA CROSS LAMPU MERAH DIPO 6",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K3",
+        "kawasan": "Diponegoro",
+        "kawasanKode": "K3",
+        "kondisi": "Layak",
+        "nilaiWi": 60,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Marka zebra cross miring dan jelas. Ada curb hitam-putih dan trotoar di sisinya.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k3/zebra-cross-lampu-merah-dipo-6.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-lampu-merah-dipo-6.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS LAMPU MERAH DIPO 6.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k3/zebra-cross-lampu-merah-dipo-6.webp",
+        "thumb": "/foto-survei/k3/thumbs/zebra-cross-lampu-merah-dipo-6.webp",
+        "sourcePhoto": "K3/ZEBRA CROSS LAMPU MERAH DIPO 6.jpg",
+        "timestamp": "2026-12-04T19:25:28+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-20",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45252448260074,
+          0.5185117106605341
+        ]
+      },
+      "properties": {
+        "id": "ZBR-20",
+        "name": "ZEBRA CROSS LAMPU MERAH GUBERNUR",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K3",
+        "kawasan": "Diponegoro",
+        "kawasanKode": "K3",
+        "kondisi": "Layak",
+        "nilaiWi": 60,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Marka zebra cross jelas dengan pulau pemisah jalan dan tiang di tengah.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k3/zebra-cross-lampu-merah-gubernur.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-lampu-merah-gubernur.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS LAMPU MERAH GUBERNUR.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k3/zebra-cross-lampu-merah-gubernur.webp",
+        "thumb": "/foto-survei/k3/thumbs/zebra-cross-lampu-merah-gubernur.webp",
+        "sourcePhoto": "K3/ZEBRA CROSS LAMPU MERAH GUBERNUR.jpg",
+        "timestamp": "2026-12-04T11:03:37+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-21",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45206838238772,
+          0.5110313843920095
+        ]
+      },
+      "properties": {
+        "id": "ZBR-21",
+        "name": "ZEBRA CROSS MAN 2 MODEL",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K3",
+        "kawasan": "Diponegoro",
+        "kawasanKode": "K3",
+        "kondisi": "Tidak Layak",
+        "nilaiWi": 60,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 0,
+          "k2": 1,
+          "k3": 0,
+          "k4": 0
+        },
+        "total": 1,
+        "description": "Marka zebra cross pudar, banyak garis nyaris hilang, motor berhenti di atas marka. Ada rambu penyeberangan yang bercoret.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k3/zebra-cross-man-2-model.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-man-2-model.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS MAN 2 MODEL.jpg"
+          },
+          {
+            "photo": "/foto-survei/k3/zebra-cross-man-model.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-man-model.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS MAN MODEL.jpg"
+          },
+          {
+            "photo": "/foto-survei/k3/zebra-cross-man-model-1.webp",
+            "thumb": "/foto-survei/k3/thumbs/zebra-cross-man-model-1.webp",
+            "sourcePhoto": "K3/ZEBRA CROSS MAN MODEL (1).jpg"
+          }
+        ],
+        "photo": "/foto-survei/k3/zebra-cross-man-2-model.webp",
+        "thumb": "/foto-survei/k3/thumbs/zebra-cross-man-2-model.webp",
+        "sourcePhoto": "K3/ZEBRA CROSS MAN 2 MODEL.jpg",
+        "timestamp": "2026-12-04T11:23:07+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-27",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45564237092287,
+          0.5104267826291574
+        ]
+      },
+      "properties": {
+        "id": "HLT-27",
+        "name": "HALTE UR GOBAH",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "kode": "K4",
+        "kawasan": "Gobah",
+        "kawasanKode": "K4",
+        "kondisi": "Cukup",
+        "nilaiWi": 42,
+        "kelasWi": "Rendah",
+        "skor": {
+          "k1": 1,
+          "k2": 1,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Halte beratap melengkung dengan tempat duduk dan tangga, ada rambu dilarang berhenti. Dinding bercoret.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k4/halte-ur-gobah.webp",
+            "thumb": "/foto-survei/k4/thumbs/halte-ur-gobah.webp",
+            "sourcePhoto": "K4/HALTE UR GOBAH.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k4/halte-ur-gobah.webp",
+        "thumb": "/foto-survei/k4/thumbs/halte-ur-gobah.webp",
+        "sourcePhoto": "K4/HALTE UR GOBAH.jpg",
+        "timestamp": "2026-12-04T10:09:59+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TRT-07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45660791592297,
+          0.5104407306835804
+        ]
+      },
+      "properties": {
+        "id": "TRT-07",
+        "name": "TROTOAR UR",
+        "category": "trotoar",
+        "categoryLabel": "Trotoar",
+        "kode": "K4",
+        "kawasan": "Gobah",
+        "kawasanKode": "K4",
+        "kondisi": "Tidak Layak",
+        "nilaiWi": 42,
+        "kelasWi": "Rendah",
+        "skor": {
+          "k1": 0,
+          "k2": 1,
+          "k3": 0,
+          "k4": 0
+        },
+        "total": 1,
+        "description": "Trotoar beton retak dan tidak rata, lubang saluran terbuka besar tanpa penutup, rumput tumbuh di sela.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k4/trotoar-ur.webp",
+            "thumb": "/foto-survei/k4/thumbs/trotoar-ur.webp",
+            "sourcePhoto": "K4/TROTOAR UR.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k4/trotoar-ur.webp",
+        "thumb": "/foto-survei/k4/thumbs/trotoar-ur.webp",
+        "sourcePhoto": "K4/TROTOAR UR.jpg",
+        "timestamp": "2026-12-04T10:13:51+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-22",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.45510265108138,
+          0.5132165376527293
+        ]
+      },
+      "properties": {
+        "id": "ZBR-22",
+        "name": "ZEBRA CROSS MASJID AKRAMUNNAS",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "kode": "K4",
+        "kawasan": "Gobah",
+        "kawasanKode": "K4",
+        "kondisi": "Layak",
+        "nilaiWi": 42,
+        "kelasWi": "Rendah",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Marka putih tebal dan jelas. Mobil berhenti di sisi jalan dekat zebra cross.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k4/zebra-cross-masjid-akramunnas.webp",
+            "thumb": "/foto-survei/k4/thumbs/zebra-cross-masjid-akramunnas.webp",
+            "sourcePhoto": "K4/ZEBRA CROSS MASJID AKRAMUNNAS.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k4/zebra-cross-masjid-akramunnas.webp",
+        "thumb": "/foto-survei/k4/thumbs/zebra-cross-masjid-akramunnas.webp",
+        "sourcePhoto": "K4/ZEBRA CROSS MASJID AKRAMUNNAS.jpg",
+        "timestamp": "2026-12-04T10:16:09+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-28",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.44740935196421,
+          0.5292236414066135
+        ]
+      },
+      "properties": {
+        "id": "HLT-28",
+        "name": "HALTE SUKARAMAI TRADE CENTER",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "kode": "K5",
+        "kawasan": "Ramayana - Sukaramai",
+        "kawasanKode": "K5",
+        "kondisi": "Layak",
+        "nilaiWi": 57,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 2,
+          "k2": 0,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 3,
+        "description": "Titik naik turun bus di depan mal, ada atap peneduh dari bangunan dan tangga berpegangan. Tempat duduk tidak terlihat.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k5/halte-sukaramai-trade-center.webp",
+            "thumb": "/foto-survei/k5/thumbs/halte-sukaramai-trade-center.webp",
+            "sourcePhoto": "K5/HALTE SUKARAMAI TRADE CENTER.jpg"
+          }
+        ],
+        "photo": "/foto-survei/k5/halte-sukaramai-trade-center.webp",
+        "thumb": "/foto-survei/k5/thumbs/halte-sukaramai-trade-center.webp",
+        "sourcePhoto": "K5/HALTE SUKARAMAI TRADE CENTER.jpg",
+        "timestamp": "2026-12-04T08:34:00+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JMB-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.44733481857348,
+          0.5285140553234536
+        ]
+      },
+      "properties": {
+        "id": "JMB-04",
+        "name": "JEMBATAN KAWASAN SUKARAMAI",
+        "category": "jembatan",
+        "categoryLabel": "Jembatan Penyeberangan",
+        "kode": "K5",
+        "kawasan": "Ramayana - Sukaramai",
+        "kawasanKode": "K5",
+        "kondisi": "Layak",
+        "nilaiWi": 57,
+        "kelasWi": "Sedang",
+        "skor": {
+          "k1": 2,
+          "k2": 1,
+          "k3": 1,
+          "k4": 0
+        },
+        "total": 4,
+        "description": "JPO beratap dengan tangga berpegangan, lantai papan, dipakai banyak pejalan kaki. Ada sampah kecil di lantai. Ramp tidak terlihat.",
+        "photos": [
+          {
+            "photo": "/foto-survei/k5/jembatan-kawasan-sukaramai.webp",
+            "thumb": "/foto-survei/k5/thumbs/jembatan-kawasan-sukaramai.webp",
+            "sourcePhoto": "K5/JEMBATAN KAWASAN SUKARAMAI.jpg"
+          },
+          {
+            "photo": "/foto-survei/k5/jembatan-kawasan-sukaramai-1.webp",
+            "thumb": "/foto-survei/k5/thumbs/jembatan-kawasan-sukaramai-1.webp",
+            "sourcePhoto": "K5/JEMBATAN KAWASAN SUKARAMAI (1).jpg"
+          },
+          {
+            "photo": "/foto-survei/k5/jembatan-kawasan-sukaramai-2.webp",
+            "thumb": "/foto-survei/k5/thumbs/jembatan-kawasan-sukaramai-2.webp",
+            "sourcePhoto": "K5/JEMBATAN KAWASAN SUKARAMAI (2).jpg"
+          }
+        ],
+        "photo": "/foto-survei/k5/jembatan-kawasan-sukaramai.webp",
+        "thumb": "/foto-survei/k5/thumbs/jembatan-kawasan-sukaramai.webp",
+        "sourcePhoto": "K5/JEMBATAN KAWASAN SUKARAMAI.jpg",
+        "timestamp": "2026-12-04T11:37:07+07:00",
+        "altitude": 0,
+        "dataset": "walkability",
+        "isCustom": false
+      }
+    }
+  ]
+}

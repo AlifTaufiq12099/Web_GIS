@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { LocationPicker } from '../map/LocationPicker'
+import { CategoryIcon } from '../ui/CategoryIcon'
 import { Icon } from '../ui/Icon'
 import {
   CATEGORY_KEYS,
@@ -239,8 +240,8 @@ export function SiteForm({
                         }`}
                         style={active ? { backgroundColor: meta.tint, borderColor: meta.border } : undefined}
                       >
-                        <Icon
-                          name={meta.icon}
+                        <CategoryIcon
+                          category={key}
                           className="text-[17px]"
                           filled
                         />

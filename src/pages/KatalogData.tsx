@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { PhotoLightbox } from '../components/map/PhotoLightbox'
+import { CategoryIcon } from '../components/ui/CategoryIcon'
 import { Icon } from '../components/ui/Icon'
 import { deleteSite } from '../data/api'
 import {
@@ -357,7 +358,7 @@ export function KatalogData() {
                   <span className="font-body-sm font-normal text-on-surface-variant">Objek Terinventaris</span>
                 </span>
                 <span className="font-semibold text-secondary">
-                  {loading ? '…' : `${photoPercent}% Berfoto`}
+                  {loading ? '…' : `${photoPercent}% Titik Berfoto`}
                 </span>
               </div>
               <div className="flex h-2 w-full overflow-hidden rounded-full bg-surface-container">
@@ -533,49 +534,37 @@ export function KatalogData() {
               />
             </div>
             <div className="md:col-span-3">
-              <div className="relative">
-                <select
-                  value={categoryFilter}
-                  onChange={(event) => {
-                    setCategoryFilter(event.target.value as CategoryFilter)
-                    setPage(1)
-                  }}
-                  className="w-full cursor-pointer appearance-none rounded-lg bg-surface-container-low py-space-xs pl-3 pr-8 font-body-sm text-body-sm text-on-surface outline-none hover:bg-surface-container"
-                  aria-label="Filter kategori"
-                >
-                  <option value="all">Semua Kategori</option>
-                  {CATEGORY_KEYS.map((key) => (
-                    <option key={key} value={key}>
-                      {CATEGORY_META[key].label}
-                    </option>
-                  ))}
-                </select>
-                <Icon
-                  name="unfold_more"
-                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant"
-                />
-              </div>
+              <select
+                value={categoryFilter}
+                onChange={(event) => {
+                  setCategoryFilter(event.target.value as CategoryFilter)
+                  setPage(1)
+                }}
+                className="w-full cursor-pointer rounded-lg bg-surface-container-low px-3 py-space-xs font-body-sm text-body-sm text-on-surface outline-none hover:bg-surface-container"
+                aria-label="Filter kategori"
+              >
+                <option value="all">Semua Kategori</option>
+                {CATEGORY_KEYS.map((key) => (
+                  <option key={key} value={key}>
+                    {CATEGORY_META[key].label}
+                  </option>
+                ))}
+              </select>
             </div>
             <div className="md:col-span-2">
-              <div className="relative">
-                <select
-                  value={photoFilter}
-                  onChange={(event) => {
-                    setPhotoFilter(event.target.value as PhotoFilter)
-                    setPage(1)
-                  }}
-                  className="w-full cursor-pointer appearance-none rounded-lg bg-surface-container-low py-space-xs pl-3 pr-8 font-body-sm text-body-sm text-on-surface outline-none hover:bg-surface-container"
-                  aria-label="Filter foto"
-                >
-                  <option value="all">Semua Foto</option>
-                  <option value="with">Dengan Foto</option>
-                  <option value="without">Tanpa Foto</option>
-                </select>
-                <Icon
-                  name="filter_alt"
-                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant"
-                />
-              </div>
+              <select
+                value={photoFilter}
+                onChange={(event) => {
+                  setPhotoFilter(event.target.value as PhotoFilter)
+                  setPage(1)
+                }}
+                className="w-full cursor-pointer rounded-lg bg-surface-container-low px-3 py-space-xs font-body-sm text-body-sm text-on-surface outline-none hover:bg-surface-container"
+                aria-label="Filter foto"
+              >
+                <option value="all">Semua Foto</option>
+                <option value="with">Dengan Foto</option>
+                <option value="without">Tanpa Foto</option>
+              </select>
             </div>
             <div className="flex justify-end md:col-span-2">
               <button
@@ -589,73 +578,55 @@ export function KatalogData() {
             </div>
           </div>
           <div className="grid grid-cols-1 gap-space-sm border-t border-surface-container px-space-md pb-space-md pt-space-sm md:grid-cols-3">
-            <div className="relative">
-              <select
-                value={conditionFilter}
-                onChange={(event) => {
-                  setConditionFilter(event.target.value as ConditionFilter)
-                  setPage(1)
-                }}
-                className="w-full cursor-pointer appearance-none rounded-lg bg-surface-container-low py-space-xs pl-3 pr-8 font-body-sm text-body-sm text-on-surface outline-none hover:bg-surface-container"
-                aria-label="Filter kondisi"
-              >
-                <option value="all">Semua Kondisi</option>
-                {CONDITION_KEYS.map((key) => (
-                  <option key={key} value={key}>
-                    {CONDITION_META[key].label}
-                  </option>
-                ))}
-              </select>
-              <Icon
-                name="unfold_more"
-                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant"
-              />
-            </div>
-            <div className="relative">
-              <select
-                value={classFilter}
-                onChange={(event) => {
-                  setClassFilter(event.target.value as ClassFilter)
-                  setPage(1)
-                }}
-                className="w-full cursor-pointer appearance-none rounded-lg bg-surface-container-low py-space-xs pl-3 pr-8 font-body-sm text-body-sm text-on-surface outline-none hover:bg-surface-container"
-                aria-label="Filter kelas walkability"
-              >
-                <option value="all">Semua Kelas WI</option>
-                {WI_CLASS_KEYS.map((key) => (
-                  <option key={key} value={key}>
-                    {WI_CLASS_META[key].label}
-                  </option>
-                ))}
-              </select>
-              <Icon
-                name="unfold_more"
-                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant"
-              />
-            </div>
-            <div className="relative">
-              <select
-                value={kawasanFilter}
-                onChange={(event) => {
-                  setKawasanFilter(event.target.value as KawasanFilter)
-                  setPage(1)
-                }}
-                className="w-full cursor-pointer appearance-none rounded-lg bg-surface-container-low py-space-xs pl-3 pr-8 font-body-sm text-body-sm text-on-surface outline-none hover:bg-surface-container"
-                aria-label="Filter kawasan"
-              >
-                <option value="all">Semua Kawasan</option>
-                {KAWASAN_KEYS.filter((key) => key !== 'LUAR').map((key) => (
-                  <option key={key} value={key}>
-                    {KAWASAN_META[key].short}
-                  </option>
-                ))}
-                <option value="LUAR">Di luar kawasan</option>
-              </select>
-              <Icon
-                name="unfold_more"
-                className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[18px] text-on-surface-variant"
-              />
-            </div>
+            <select
+              value={conditionFilter}
+              onChange={(event) => {
+                setConditionFilter(event.target.value as ConditionFilter)
+                setPage(1)
+              }}
+              className="w-full cursor-pointer rounded-lg bg-surface-container-low px-3 py-space-xs font-body-sm text-body-sm text-on-surface outline-none hover:bg-surface-container"
+              aria-label="Filter kondisi"
+            >
+              <option value="all">Semua Kondisi</option>
+              {CONDITION_KEYS.map((key) => (
+                <option key={key} value={key}>
+                  {CONDITION_META[key].label}
+                </option>
+              ))}
+            </select>
+            <select
+              value={classFilter}
+              onChange={(event) => {
+                setClassFilter(event.target.value as ClassFilter)
+                setPage(1)
+              }}
+              className="w-full cursor-pointer rounded-lg bg-surface-container-low px-3 py-space-xs font-body-sm text-body-sm text-on-surface outline-none hover:bg-surface-container"
+              aria-label="Filter kelas walkability"
+            >
+              <option value="all">Semua Kelas WI</option>
+              {WI_CLASS_KEYS.map((key) => (
+                <option key={key} value={key}>
+                  {WI_CLASS_META[key].label}
+                </option>
+              ))}
+            </select>
+            <select
+              value={kawasanFilter}
+              onChange={(event) => {
+                setKawasanFilter(event.target.value as KawasanFilter)
+                setPage(1)
+              }}
+              className="w-full cursor-pointer rounded-lg bg-surface-container-low px-3 py-space-xs font-body-sm text-body-sm text-on-surface outline-none hover:bg-surface-container"
+              aria-label="Filter kawasan"
+            >
+              <option value="all">Semua Kawasan</option>
+              {KAWASAN_KEYS.filter((key) => key !== 'LUAR').map((key) => (
+                <option key={key} value={key}>
+                  {KAWASAN_META[key].short}
+                </option>
+              ))}
+              <option value="LUAR">Di luar kawasan</option>
+            </select>
           </div>
         </div>
 
@@ -722,7 +693,7 @@ export function KatalogData() {
                             className="inline-flex items-center gap-1.5 rounded px-space-xs py-0.5 font-label-telemetry text-[10px]"
                             style={{ color: meta.color, backgroundColor: meta.tint }}
                           >
-                            <Icon name={meta.icon} className="text-[13px]" filled />
+                            <CategoryIcon category={feature.properties.category} className="text-[13px]" filled />
                             {meta.label}
                           </span>
                           <span className="max-w-[13rem] truncate font-label-telemetry text-[10px] text-on-surface-variant">
@@ -914,7 +885,12 @@ export function KatalogData() {
             </div>
           </div>
           <div className="flex items-start gap-space-sm rounded-xl border border-surface-container-high/60 bg-surface-container-lowest p-space-md shadow-sm">
-            <Icon name="construction" className="mt-0.5 text-[24px] text-on-surface" />
+            <img
+              src="/icons/roadwork.webp"
+              alt=""
+              aria-hidden="true"
+              className="mt-0.5 h-6 w-6 shrink-0 object-contain"
+            />
             <div className="flex flex-col gap-space-xs">
               <h4 className="font-headline-sm text-headline-sm text-on-surface">Ekspor Data untuk Penanganan Lanjutan</h4>
               <p className="font-body-sm text-body-sm text-on-surface-variant">

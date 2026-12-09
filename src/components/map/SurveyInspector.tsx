@@ -102,7 +102,7 @@ export function SurveyInspector({ selection, onClose, onOpenPhoto }: SurveyInspe
           }
 
   return (
-    <div className="pointer-events-auto max-h-[calc(100vh-10rem)] w-[19rem] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-surface-container bg-surface-container-lowest/95 shadow-lg backdrop-blur-xl">
+    <div className="pointer-events-auto max-h-[calc(100vh-14.5rem)] w-[19rem] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-surface-container bg-surface-container-lowest/95 shadow-lg backdrop-blur-xl">
       <div className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-primary px-3 py-2 text-on-primary">
         <div className="flex min-w-0 items-center gap-2">
           <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary-container/20 text-secondary-container">

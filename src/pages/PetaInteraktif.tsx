@@ -7,6 +7,7 @@ import { PhotoLightbox } from '../components/map/PhotoLightbox'
 import { SurveyInspector, type InspectorSelection } from '../components/map/SurveyInspector'
 import { BASEMAPS, type BasemapKey } from '../components/map/basemaps'
 import { Icon } from '../components/ui/Icon'
+import { CategoryIcon } from '../components/ui/CategoryIcon'
 import {
   CATEGORY_KEYS,
   CATEGORY_META,
@@ -66,6 +67,7 @@ export function PetaInteraktif() {
   const [sidebarOpen, setSidebarOpen] = useState(() =>
     typeof window === 'undefined' ? true : window.innerWidth >= 768,
   )
+  const [legendOpen, setLegendOpen] = useState(false)
   const [map, setMap] = useState<LeafletMap | null>(null)
   const [lightboxFeature, setLightboxFeature] = useState<SurveyFeature | null>(null)
 
@@ -137,16 +139,19 @@ export function PetaInteraktif() {
 
   const handleSelectPoint = useCallback((feature: SurveyFeature) => {
     setManualSelection({ kind: 'point', id: feature.properties.id })
+    setLegendOpen(false)
     if (window.innerWidth < 768) setSidebarOpen(false)
   }, [])
 
   const handleSelectLine = useCallback((line: SurveyLineFeature) => {
     setManualSelection({ kind: 'line', id: line.properties.id })
+    setLegendOpen(false)
     if (window.innerWidth < 768) setSidebarOpen(false)
   }, [])
 
   const handleSelectArea = useCallback((area: SurveyAreaFeature) => {
     setManualSelection({ kind: 'area', id: area.properties.kode })
+    setLegendOpen(false)
     if (window.innerWidth < 768) setSidebarOpen(false)
   }, [])
 
@@ -179,6 +184,7 @@ export function PetaInteraktif() {
 
   const focusFeature = (feature: SurveyFeature) => {
     setManualSelection({ kind: 'point', id: feature.properties.id })
+    setLegendOpen(false)
     map?.flyTo(getFeatureLatLng(feature), Math.max(map.getZoom(), 16), { duration: 0.9 })
     if (window.innerWidth < 768) setSidebarOpen(false)
   }
@@ -326,7 +332,7 @@ export function PetaInteraktif() {
                         className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-white"
                         style={{ backgroundColor: meta.color }}
                       >
-                        <Icon name={meta.icon} className="text-[12px]" filled />
+                        <CategoryIcon category={key} className="text-[12px]" filled />
                       </span>
                       <span className="min-w-0 flex-1 truncate text-body-sm text-[12px] text-on-surface">
                         {meta.label}
@@ -461,7 +467,7 @@ export function PetaInteraktif() {
           </div>
         </aside>
 
-        <div className="relative min-h-0 flex-1">
+        <div className={`relative min-h-0 flex-1 ${sidebarOpen ? 'gs-map-sidebar-open' : ''}`}>
           {loading && (
             <div className="absolute inset-0 z-[600] flex items-center justify-center bg-surface/70 backdrop-blur-sm">
               <div className="flex items-center gap-2 rounded-xl border border-surface-container bg-surface-container-lowest px-4 py-3 shadow-lg">
@@ -602,11 +608,26 @@ export function PetaInteraktif() {
             </div>
           )}
 
-          <div className="absolute bottom-4 right-4 z-[600] hidden md:block">
-            <MapLegend stats={stats} />
+          <div className="pointer-events-none absolute bottom-6 right-4 z-[660]">
+            <MapLegend
+              stats={stats}
+              open={legendOpen}
+              onToggle={() =>
+                setLegendOpen((open) => {
+                  const next = !open
+                  if (next) closeInspector()
+                  return next
+                })
+              }
+              onClose={() => setLegendOpen(false)}
+            />
           </div>
 
-          <div className="pointer-events-none absolute bottom-4 left-1/2 z-[600] -translate-x-1/2">
+          <div
+            className={`pointer-events-none absolute bottom-4 z-[600] -translate-x-1/2 transition-all duration-300 ${
+              sidebarOpen ? 'left-1/2 md:left-[calc(50%+8rem)]' : 'left-1/2'
+            }`}
+          >
             <div className="pointer-events-auto flex items-center gap-2 whitespace-nowrap rounded-full border border-surface-container bg-surface-container-lowest/90 px-3 py-1.5 font-label-telemetry text-[10px] text-on-surface-variant shadow-sm backdrop-blur-md">
               <span className="flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-secondary" />

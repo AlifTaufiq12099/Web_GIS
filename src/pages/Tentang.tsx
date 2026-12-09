@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { CategoryIcon } from '../components/ui/CategoryIcon'
 import { Icon } from '../components/ui/Icon'
 import {
   CATEGORY_KEYS,
@@ -119,7 +120,7 @@ export function Tentang() {
                       className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white"
                       style={{ backgroundColor: meta.color }}
                     >
-                      <Icon name={meta.icon} className="text-[17px]" filled />
+                      <CategoryIcon category={key} className="text-[17px]" filled />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center justify-between gap-1">
@@ -166,7 +167,10 @@ export function Tentang() {
               <ul className="mt-space-sm space-y-2 font-body-sm text-[11px] text-on-surface-variant">
                 <li className="flex items-start gap-2">
                   <Icon name="check" className="mt-0.5 text-[14px] text-secondary" />
-                  <span><strong className="text-on-surface">HASIL_JSON</strong> — 33 titik, 14 segmen, 5 kawasan.</span>
+                  <span>
+                    <strong className="text-on-surface">HASIL_JSON</strong> — {stats.total} titik, {stats.lineCount} segmen,{' '}
+                    {stats.areaCount} kawasan.
+                  </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Icon name="check" className="mt-0.5 text-[14px] text-secondary" />

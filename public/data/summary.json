@@ -1,0 +1,40 @@
+{
+  "total": 34,
+  "withPhoto": 34,
+  "counts": {
+    "halte": 19,
+    "jalur": 5,
+    "trotoar": 3,
+    "zebra": 5,
+    "jembatan": 2
+  },
+  "categories": {
+    "halte": {
+      "label": "Halte Transit",
+      "prefix": "HLT"
+    },
+    "jalur": {
+      "label": "Jalur & Kawasan Pedestrian",
+      "prefix": "JLR"
+    },
+    "trotoar": {
+      "label": "Trotoar",
+      "prefix": "TRT"
+    },
+    "zebra": {
+      "label": "Zebra Cross",
+      "prefix": "ZBR"
+    },
+    "jembatan": {
+      "label": "Jembatan Penyeberangan",
+      "prefix": "JMB"
+    }
+  },
+  "bounds": {
+    "west": 101.4262681,
+    "south": 0.4824402,
+    "east": 101.4555325,
+    "north": 0.5752327
+  },
+  "generatedAt": "2026-11-27T05:02:53.111Z"
+}

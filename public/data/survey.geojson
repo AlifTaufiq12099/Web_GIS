@@ -1,0 +1,795 @@
+{
+  "type": "FeatureCollection",
+  "name": "GeoSurvei Pekanbaru — Fasilitas Pejalan Kaki & Transit",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "generatedAt": "2026-11-27T05:02:53.111Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "HLT-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4473618,
+          0.5192525,
+          16.5
+        ]
+      },
+      "properties": {
+        "id": "HLT-01",
+        "name": "HALTE  MENARA DANG MERDU",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-menara-dang-merdu.webp",
+        "thumb": "images/thumbs/halte-menara-dang-merdu.webp",
+        "sourcePhoto": "images/HALTE  MENARA DANG MERDU.jpg",
+        "timestamp": "2026-11-20T19:44:13+07:00",
+        "altitude": 16.5
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4510963,
+          0.5062158,
+          18.43
+        ]
+      },
+      "properties": {
+        "id": "HLT-02",
+        "name": "HALTE BSI CEMPEDAK KENCANA",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-bsi-cempedak-kencana.webp",
+        "thumb": "images/thumbs/halte-bsi-cempedak-kencana.webp",
+        "sourcePhoto": "images/HALTE BSI CEMPEDAK KENCANA.jpg",
+        "timestamp": "2026-11-20T19:36:13+07:00",
+        "altitude": 18.43
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4555325,
+          0.4963127,
+          14.13
+        ]
+      },
+      "properties": {
+        "id": "HLT-03",
+        "name": "HALTE BSI DUPA KENCANA",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-bsi-dupa-kencana.webp",
+        "thumb": "images/thumbs/halte-bsi-dupa-kencana.webp",
+        "sourcePhoto": "images/HALTE BSI DUPA KENCANA.jpg",
+        "timestamp": "2026-11-20T19:12:56+07:00",
+        "altitude": 14.13
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4473907,
+          0.5141032,
+          0
+        ]
+      },
+      "properties": {
+        "id": "HLT-04",
+        "name": "HALTE BSI-BI-WALIKOTA KENCANA",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-bsi-bi-walikota-kencana.webp",
+        "thumb": "images/thumbs/halte-bsi-bi-walikota-kencana.webp",
+        "sourcePhoto": "images/Tanda tempat 1.jpg",
+        "timestamp": "2026-11-20T19:41:35+07:00",
+        "altitude": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4473607,
+          0.5221978,
+          17.96
+        ]
+      },
+      "properties": {
+        "id": "HLT-05",
+        "name": "HALTE BUDIMAN SWALAYAN",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-budiman-swalayan.webp",
+        "thumb": "images/thumbs/halte-budiman-swalayan.webp",
+        "sourcePhoto": "images/HALTE BUDIMAN SWALAYAN.jpg",
+        "timestamp": "2026-11-20T19:46:23+07:00",
+        "altitude": 17.96
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4530431,
+          0.5039616,
+          17.99
+        ]
+      },
+      "properties": {
+        "id": "HLT-06",
+        "name": "HALTE IM3",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-im3.webp",
+        "thumb": "images/thumbs/halte-im3.webp",
+        "sourcePhoto": "images/HALTE IM3.jpg",
+        "timestamp": "2026-11-20T19:34:22+07:00",
+        "altitude": 17.99
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.447609,
+          0.5142355,
+          14.79
+        ]
+      },
+      "properties": {
+        "id": "HLT-07",
+        "name": "HALTE KACA MAYANG",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-kaca-mayang.webp",
+        "thumb": "images/thumbs/halte-kaca-mayang.webp",
+        "sourcePhoto": "images/HALTE KACA MAYANG.jpg",
+        "timestamp": "2026-11-20T19:02:28+07:00",
+        "altitude": 14.79
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-08",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4544017,
+          0.4881129,
+          12.72
+        ]
+      },
+      "properties": {
+        "id": "HLT-08",
+        "name": "HALTE KASAH",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-kasah.webp",
+        "thumb": "images/thumbs/halte-kasah.webp",
+        "sourcePhoto": "images/HALTE KASAH.jpg",
+        "timestamp": "2026-11-20T19:28:15+07:00",
+        "altitude": 12.72
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4477126,
+          0.5321782,
+          16.01
+        ]
+      },
+      "properties": {
+        "id": "HLT-09",
+        "name": "HALTE MALL PEKANBARU",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-mall-pekanbaru.webp",
+        "thumb": "images/thumbs/halte-mall-pekanbaru.webp",
+        "sourcePhoto": "images/HALTE MALL PEKANBARU.jpg",
+        "timestamp": "2026-11-20T19:55:51+07:00",
+        "altitude": 16.01
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4543524,
+          0.4824402,
+          15.67
+        ]
+      },
+      "properties": {
+        "id": "HLT-10",
+        "name": "HALTE MUSTAFA SARI 1",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-mustafa-sari-1.webp",
+        "thumb": "images/thumbs/halte-mustafa-sari-1.webp",
+        "sourcePhoto": "images/HALTE MUSTAFA SARI 1.jpg",
+        "timestamp": "2026-11-20T19:19:58+07:00",
+        "altitude": 15.67
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-11",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4541252,
+          0.4824722,
+          14.99
+        ]
+      },
+      "properties": {
+        "id": "HLT-11",
+        "name": "HALTE MUSTAFA SARI 2",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-mustafa-sari-2.webp",
+        "thumb": "images/thumbs/halte-mustafa-sari-2.webp",
+        "sourcePhoto": "images/HALTE MUSTAFA SARI 2.jpg",
+        "timestamp": "2026-11-20T19:24:48+07:00",
+        "altitude": 14.99
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4502433,
+          0.5086018,
+          20.84
+        ]
+      },
+      "properties": {
+        "id": "HLT-12",
+        "name": "HALTE PEGADAIAN",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-pegadaian.webp",
+        "thumb": "images/thumbs/halte-pegadaian.webp",
+        "sourcePhoto": "images/HALTE PEGADAIAN.jpg",
+        "timestamp": "2026-11-20T19:05:25+07:00",
+        "altitude": 20.84
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-13",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.447476,
+          0.5327476,
+          14.92
+        ]
+      },
+      "properties": {
+        "id": "HLT-13",
+        "name": "HALTE SAMRATULANGI",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-samratulangi.webp",
+        "thumb": "images/thumbs/halte-samratulangi.webp",
+        "sourcePhoto": "images/HALTE SAMRATULANGI.jpg",
+        "timestamp": "2026-11-20T19:51:34+07:00",
+        "altitude": 14.92
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-14",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4294076,
+          0.5752327,
+          21.69
+        ]
+      },
+      "properties": {
+        "id": "HLT-14",
+        "name": "HALTE SMK OLAHRAGA",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-smk-olahraga.webp",
+        "thumb": "images/thumbs/halte-smk-olahraga.webp",
+        "sourcePhoto": "images/HALTE SMK OLAHRAGA.jpg",
+        "timestamp": "2026-11-25T17:03:40+07:00",
+        "altitude": 21.69
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-15",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.429175,
+          0.5730596,
+          20.99
+        ]
+      },
+      "properties": {
+        "id": "HLT-15",
+        "name": "HALTE STADION KH. NASUTION",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-stadion-kh-nasution.webp",
+        "thumb": "images/thumbs/halte-stadion-kh-nasution.webp",
+        "sourcePhoto": "images/HALTE STADION KH. NASUTION.jpg",
+        "timestamp": "2026-11-25T17:01:46+07:00",
+        "altitude": 20.99
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-16",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4474367,
+          0.528966,
+          14.84
+        ]
+      },
+      "properties": {
+        "id": "HLT-16",
+        "name": "HALTE SUKARAMAI",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-sukaramai.webp",
+        "thumb": "images/thumbs/halte-sukaramai.webp",
+        "sourcePhoto": "images/HALTE SUKARAMAI.jpg",
+        "timestamp": "2026-11-20T19:49:47+07:00",
+        "altitude": 14.84
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-17",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4546149,
+          0.4884566,
+          14.27
+        ]
+      },
+      "properties": {
+        "id": "HLT-17",
+        "name": "HALTE TAMAN SARI",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-taman-sari.webp",
+        "thumb": "images/thumbs/halte-taman-sari.webp",
+        "sourcePhoto": "images/HALTE TAMAN SARI.jpg",
+        "timestamp": "2026-11-20T19:16:57+07:00",
+        "altitude": 14.27
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-18",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4515705,
+          0.5057178,
+          16
+        ]
+      },
+      "properties": {
+        "id": "HLT-18",
+        "name": "HALTE TRANS METRO",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-trans-metro.webp",
+        "thumb": "images/thumbs/halte-trans-metro.webp",
+        "sourcePhoto": "images/HALTE TRANS METRO.jpg",
+        "timestamp": "2026-11-20T19:07:34+07:00",
+        "altitude": 16
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLT-19",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4552789,
+          0.4962278,
+          15.09
+        ]
+      },
+      "properties": {
+        "id": "HLT-19",
+        "name": "HALTE VIERRA PASAR DUPA",
+        "category": "halte",
+        "categoryLabel": "Halte Transit",
+        "photo": "images/halte-vierra-pasar-dupa.webp",
+        "thumb": "images/thumbs/halte-vierra-pasar-dupa.webp",
+        "sourcePhoto": "images/HALTE VIERRA PASAR DUPA.jpg",
+        "timestamp": "2026-11-20T19:30:46+07:00",
+        "altitude": 15.09
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JLR-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.451791,
+          0.5290003,
+          19.54
+        ]
+      },
+      "properties": {
+        "id": "JLR-01",
+        "name": "jalur pendestrian AN-NUR",
+        "category": "jalur",
+        "categoryLabel": "Jalur & Kawasan Pedestrian",
+        "photo": "images/jalur-pendestrian-an-nur.webp",
+        "thumb": "images/thumbs/jalur-pendestrian-an-nur.webp",
+        "sourcePhoto": "images/kawasan pendestrian AN-NUR.jpg",
+        "timestamp": "2026-11-20T18:34:17+07:00",
+        "altitude": 19.54
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JLR-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4525373,
+          0.5195483,
+          17.27
+        ]
+      },
+      "properties": {
+        "id": "JLR-02",
+        "name": "jalur pendestrian DIPONEGORO",
+        "category": "jalur",
+        "categoryLabel": "Jalur & Kawasan Pedestrian",
+        "photo": "images/jalur-pendestrian-diponegoro.webp",
+        "thumb": "images/thumbs/jalur-pendestrian-diponegoro.webp",
+        "sourcePhoto": "images/jalur pendestrian DIPONEGORO.jpg",
+        "timestamp": "2026-11-20T18:45:26+07:00",
+        "altitude": 17.27
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JLR-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4518246,
+          0.5175442,
+          23.18
+        ]
+      },
+      "properties": {
+        "id": "JLR-03",
+        "name": "jalur pendestrian KACA MAYANG",
+        "category": "jalur",
+        "categoryLabel": "Jalur & Kawasan Pedestrian",
+        "photo": "images/jalur-pendestrian-kaca-mayang.webp",
+        "thumb": "images/thumbs/jalur-pendestrian-kaca-mayang.webp",
+        "sourcePhoto": "images/jalur pendestrian KACA MAYANG.jpg",
+        "timestamp": "2026-11-20T18:57:18+07:00",
+        "altitude": 23.18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JLR-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4433576,
+          0.5360504,
+          11.93
+        ]
+      },
+      "properties": {
+        "id": "JLR-04",
+        "name": "jalur pendestrian PASAR BAWAH",
+        "category": "jalur",
+        "categoryLabel": "Jalur & Kawasan Pedestrian",
+        "photo": "images/jalur-pendestrian-pasar-bawah.webp",
+        "thumb": "images/thumbs/jalur-pendestrian-pasar-bawah.webp",
+        "sourcePhoto": "images/jalur pendestrian PASAR BAWAH.jpg",
+        "timestamp": "2026-11-20T18:15:59+07:00",
+        "altitude": 11.93
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JMB-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4554249,
+          0.4960048,
+          12.35
+        ]
+      },
+      "properties": {
+        "id": "JMB-01",
+        "name": "JEMBATAN PENYEBRANGAN AWAL BROS SUDIRMAN",
+        "category": "jembatan",
+        "categoryLabel": "Jembatan Penyeberangan",
+        "photo": "images/jembatan-penyebrangan-awal-bros-sudirman.webp",
+        "thumb": "images/thumbs/jembatan-penyebrangan-awal-bros-sudirman.webp",
+        "sourcePhoto": "images/JEMBATAN PENYEBRANGAN AWAL BROS SUDIRMAN.jpg",
+        "timestamp": "2026-11-20T19:13:56+07:00",
+        "altitude": 12.35
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JMB-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4474331,
+          0.5284677,
+          12.48
+        ]
+      },
+      "properties": {
+        "id": "JMB-02",
+        "name": "JEMBATAN PENYEBRANGAN SUKARAMAI",
+        "category": "jembatan",
+        "categoryLabel": "Jembatan Penyeberangan",
+        "photo": "images/jembatan-penyebrangan-sukaramai.webp",
+        "thumb": "images/thumbs/jembatan-penyebrangan-sukaramai.webp",
+        "sourcePhoto": "images/JEMBATAN PENYEBRANGAN SUKARAMAI.jpg",
+        "timestamp": "2026-11-20T19:48:49+07:00",
+        "altitude": 12.48
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JLR-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4398083,
+          0.5402675,
+          7.27
+        ]
+      },
+      "properties": {
+        "id": "JLR-05",
+        "name": "KAWASAN PEDESTRIAN SIAK RIVERSIDE",
+        "category": "jalur",
+        "categoryLabel": "Jalur & Kawasan Pedestrian",
+        "photo": "images/kawasan-pedestrian-siak-riverside.webp",
+        "thumb": "images/thumbs/kawasan-pedestrian-siak-riverside.webp",
+        "sourcePhoto": "images/KAWASAN PEDESTRIAN SIAK RIVERSIDE.jpg",
+        "timestamp": "2026-11-25T16:49:58+07:00",
+        "altitude": 7.27
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TRT-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4262681,
+          0.569052,
+          9.72
+        ]
+      },
+      "properties": {
+        "id": "TRT-01",
+        "name": "TROTOAR PCR",
+        "category": "trotoar",
+        "categoryLabel": "Trotoar",
+        "photo": "images/trotoar-pcr.webp",
+        "thumb": "images/thumbs/trotoar-pcr.webp",
+        "sourcePhoto": "images/TROTOAR PCR.jpg",
+        "timestamp": "2026-11-25T17:10:42+07:00",
+        "altitude": 9.72
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TRT-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4375427,
+          0.540776,
+          5.08
+        ]
+      },
+      "properties": {
+        "id": "TRT-02",
+        "name": "TROTOAR SIAK RIVERSIDE",
+        "category": "trotoar",
+        "categoryLabel": "Trotoar",
+        "photo": "images/trotoar-siak-riverside.webp",
+        "thumb": "images/thumbs/trotoar-siak-riverside.webp",
+        "sourcePhoto": "images/TROTOAR SIAK RIVERSIDE.jpg",
+        "timestamp": "2026-11-25T16:46:40+07:00",
+        "altitude": 5.08
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TRT-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4291237,
+          0.5692226,
+          10.05
+        ]
+      },
+      "properties": {
+        "id": "TRT-03",
+        "name": "TROTOAR TAMAN PCR",
+        "category": "trotoar",
+        "categoryLabel": "Trotoar",
+        "photo": "images/trotoar-taman-pcr.webp",
+        "thumb": "images/thumbs/trotoar-taman-pcr.webp",
+        "sourcePhoto": "images/1_Tanda tempat 1.jpg",
+        "timestamp": "2026-11-25T17:13:20+07:00",
+        "altitude": 10.05
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4487124,
+          0.5603335,
+          7.42
+        ]
+      },
+      "properties": {
+        "id": "ZBR-01",
+        "name": "ZEBRA CROSS KEMENSOS SASTRA ABISEKA PKU",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "photo": "images/zebra-cross-kemensos-sastra-abiseka-pku.webp",
+        "thumb": "images/thumbs/zebra-cross-kemensos-sastra-abiseka-pku.webp",
+        "sourcePhoto": "images/2_Tanda tempat 1.jpg",
+        "timestamp": "2026-11-25T17:19:36+07:00",
+        "altitude": 7.42
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.454199,
+          0.499705,
+          10.99
+        ]
+      },
+      "properties": {
+        "id": "ZBR-02",
+        "name": "ZEBRA CROSS SIMPANG HARAPAN RAYA",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "photo": "images/zebra-cross-simpang-harapan-raya.webp",
+        "thumb": "images/thumbs/zebra-cross-simpang-harapan-raya.webp",
+        "sourcePhoto": "images/3_Tanda tempat 1.jpg",
+        "timestamp": "2026-11-20T19:10:40+07:00",
+        "altitude": 10.99
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4545594,
+          0.499095,
+          9.82
+        ]
+      },
+      "properties": {
+        "id": "ZBR-03",
+        "name": "ZEBRA CROSS SIMPANG HARAPAN RAYA 2",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "photo": "images/zebra-cross-simpang-harapan-raya-2.webp",
+        "thumb": "images/thumbs/zebra-cross-simpang-harapan-raya-2.webp",
+        "sourcePhoto": "images/4_Tanda tempat 1.jpg",
+        "timestamp": "2026-11-20T19:32:33+07:00",
+        "altitude": 9.82
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4493254,
+          0.5099858,
+          18.51
+        ]
+      },
+      "properties": {
+        "id": "ZBR-04",
+        "name": "ZEBRA CROSS SIMPANG NANGKA",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "photo": "images/zebra-cross-simpang-nangka.webp",
+        "thumb": "images/thumbs/zebra-cross-simpang-nangka.webp",
+        "sourcePhoto": "images/5_Tanda tempat 1.jpg",
+        "timestamp": "2026-11-20T19:38:12+07:00",
+        "altitude": 18.51
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ZBR-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          101.4490778,
+          0.5105125,
+          16.73
+        ]
+      },
+      "properties": {
+        "id": "ZBR-05",
+        "name": "ZEBRA CROSS SIMPANG NANGKA 2",
+        "category": "zebra",
+        "categoryLabel": "Zebra Cross",
+        "photo": "images/zebra-cross-simpang-nangka-2.webp",
+        "thumb": "images/thumbs/zebra-cross-simpang-nangka-2.webp",
+        "sourcePhoto": "images/6_Tanda tempat 1.jpg",
+        "timestamp": "2026-11-20T19:39:55+07:00",
+        "altitude": 16.73
+      }
+    }
+  ]
+}

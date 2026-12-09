@@ -7,6 +7,9 @@ export function createSurveyIcon(
   condition?: ConditionKey,
 ): L.DivIcon {
   const meta = CATEGORY_META[category]
+  const markerGlyph = meta.image
+    ? `<img class="gs-marker__img" src="${meta.image}" alt="" />`
+    : `<span class="material-symbols-outlined">${meta.icon}</span>`
   const badge =
     condition === 'Tidak Layak'
       ? `<span class="gs-marker__badge" style="--badge-color:#dc2626"></span>`
@@ -16,7 +19,7 @@ export function createSurveyIcon(
   return L.divIcon({
     className: 'gs-marker-wrap',
     html: `<div class="gs-marker${active ? ' gs-marker--active' : ''}" style="--marker-color:${meta.color}">
-      <div class="gs-marker__pin"><span class="material-symbols-outlined">${meta.icon}</span>${badge}</div>
+      <div class="gs-marker__pin">${markerGlyph}${badge}</div>
     </div>`,
     iconSize: [36, 44],
     iconAnchor: [18, 40],

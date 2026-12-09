@@ -25,6 +25,17 @@
     font: inherit;
   }
 
+  select.appearance-none {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+  }
+
+  select.appearance-none::-ms-expand {
+    display: none;
+  }
+
   ::selection {
     background: #86f2e4;
     color: #00201d;
@@ -56,11 +67,18 @@
   line-height: 1;
   letter-spacing: normal;
   text-transform: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  flex-shrink: 0;
   white-space: nowrap;
   word-wrap: normal;
   direction: ltr;
   -webkit-font-feature-settings: 'liga';
+  font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
 }
@@ -131,6 +149,14 @@
 .gs-marker__pin .material-symbols-outlined {
   font-size: 18px;
   font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+.gs-marker__img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.28));
 }
 
 .gs-marker__pin::after {
@@ -218,6 +244,57 @@
 
 .leaflet-tooltip.gs-tooltip .font-label-telemetry {
   color: rgba(234, 241, 255, 0.65);
+}
+
+.leaflet-bottom.leaflet-left {
+  transition: left 300ms ease;
+}
+
+@media (min-width: 768px) {
+  .gs-map-sidebar-open .leaflet-bottom.leaflet-left {
+    left: 21.5rem;
+  }
+}
+
+/* ---------- Legend pop-up animation ---------- */
+@keyframes gs-legend-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.84);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes gs-legend-pop-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.88);
+  }
+}
+
+.gs-legend-popup {
+  transform-origin: bottom right;
+  will-change: transform, opacity;
+}
+
+.gs-legend-popup--open {
+  animation: gs-legend-pop-in 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gs-legend-popup--closing {
+  animation: gs-legend-pop-out 180ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
 }
 
 /* ---------- Utility ---------- */

@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-05T05:10:04.126Z",
+  "points": 33,
+  "lines": 14,
+  "areas": 5,
+  "photos": 51,
+  "missingPhotoRefs": [],
+  "resolvedPhotoRefs": [
+    [
+      "K1/JEMBATAN KAWASAN MP 1.jpg",
+      "K1/JEMBATAN KAWASAN MP (1).jpg"
+    ],
+    [
+      "K2/HALTE MASJID AGUNG 1.jpg",
+      "K2/HALTE MASJID AGUNG (1).jpg"
+    ],
+    [
+      "K3/ZEBRA CROSS MAN MODEL 1.jpg",
+      "K3/ZEBRA CROSS MAN MODEL (1).jpg"
+    ],
+    [
+      "K5/JEMBATAN KAWASAN SUKARAMAI 1.jpg",
+      "K5/JEMBATAN KAWASAN SUKARAMAI (1).jpg"
+    ],
+    [
+      "K5/JEMBATAN KAWASAN SUKARAMAI 2.jpg",
+      "K5/JEMBATAN KAWASAN SUKARAMAI (2).jpg"
+    ]
+  ],
+  "areaByKode": {
+    "K1": "Sudirman - Mal Pekanbaru",
+    "K2": "Masjid Agung An-Nur",
+    "K5": "Ramayana - Sukaramai",
+    "K3": "Diponegoro",
+    "K4": "Gobah"
+  }
+}
