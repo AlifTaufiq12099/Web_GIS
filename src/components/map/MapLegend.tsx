@@ -49,7 +49,7 @@ export function MapLegend({ stats, open, onToggle, onClose }: MapLegendProps) {
           onAnimationEnd={() => {
             if (!open) setRendered(false)
           }}
-          className={`gs-legend-popup pointer-events-auto w-64 max-w-[calc(100vw-2rem)] rounded-2xl border border-surface-container bg-surface-container-lowest/95 p-3.5 shadow-2xl backdrop-blur-xl ${
+          className={`gs-legend-popup pointer-events-auto w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-surface-container bg-surface-container-lowest/95 p-3.5 shadow-2xl backdrop-blur-xl ${
             open ? 'gs-legend-popup--open' : 'gs-legend-popup--closing'
           }`}
         >
@@ -103,7 +103,9 @@ export function MapLegend({ stats, open, onToggle, onClose }: MapLegendProps) {
                         ({WI_CLASS_RANGE[key]})
                       </span>
                     </span>
-                    <span className="ml-auto font-label-telemetry text-[9px] text-on-surface-variant">{stats.classCounts[key]}</span>
+                    <span className="ml-auto whitespace-nowrap font-label-telemetry text-[9px] text-on-surface-variant">
+                      {stats.areaClassCounts[key]} kawasan · {stats.classCounts[key]} titik
+                    </span>
                   </div>
                 )
               })}

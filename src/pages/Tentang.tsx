@@ -149,16 +149,24 @@ export function Tentang() {
               <p className="mt-space-sm font-body-sm text-[11px] text-on-surface-variant">
                 Setiap kawasan dinilai dari sembilan parameter, lalu diklasifikasikan ke tiga kelas WI.
               </p>
-              <div className="mt-space-sm flex flex-wrap gap-space-xs">
-                {WI_CLASS_KEYS.map((key) => (
-                  <span
-                    key={key}
-                    className="rounded px-space-xs py-1 font-label-telemetry text-[10px] font-semibold"
-                    style={{ color: WI_CLASS_META[key].color, backgroundColor: WI_CLASS_META[key].tint }}
-                  >
-                    {WI_CLASS_META[key].label} ({stats.classCounts[key]})
-                  </span>
-                ))}
+              <div className="mt-space-sm flex flex-col gap-space-xs">
+                {WI_CLASS_KEYS.map((key) => {
+                  const range = key === 'Tinggi' ? '>70' : key === 'Sedang' ? '50–70' : '<50'
+                  return (
+                    <div
+                      key={key}
+                      className="flex items-center justify-between gap-2 rounded px-space-sm py-1.5 font-label-telemetry text-[10px]"
+                      style={{ color: WI_CLASS_META[key].color, backgroundColor: WI_CLASS_META[key].tint }}
+                    >
+                      <span className="font-semibold">
+                        {WI_CLASS_META[key].label} ({range})
+                      </span>
+                      <span className="whitespace-nowrap">
+                        {stats.areaClassCounts[key]} kawasan · {stats.classCounts[key]} titik
+                      </span>
+                    </div>
+                  )
+                })}
               </div>
             </div>
 

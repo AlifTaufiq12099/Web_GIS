@@ -19,6 +19,7 @@ import {
   formatCoordinateDetail,
   formatDateTime,
   formatDay,
+  hasMissingClockTime,
   useSurveyData,
   type CategoryKey,
   type ConditionKey,
@@ -756,8 +757,17 @@ export function KatalogData() {
                         )}
                       </td>
                       <td className="px-space-md py-space-sm font-label-telemetry text-label-telemetry text-on-surface-variant">
-                        <div>{formatDateTime(feature.properties.timestamp).replace(' WIB', '')}</div>
-                        <div className="font-medium text-on-surface">WIB</div>
+                        {hasMissingClockTime(feature.properties.timestamp) ? (
+                          <>
+                            <div>{formatDateTime(feature.properties.timestamp).replace(' (jam tidak tercatat)', '')}</div>
+                            <div className="text-[10px] italic text-on-surface-variant">Jam tidak tercatat</div>
+                          </>
+                        ) : (
+                          <>
+                            <div>{formatDateTime(feature.properties.timestamp).replace(' WIB', '')}</div>
+                            <div className="font-medium text-on-surface">WIB</div>
+                          </>
+                        )}
                       </td>
                       <td className="px-space-md py-space-sm text-right">
                         <div className="inline-flex items-center gap-1">

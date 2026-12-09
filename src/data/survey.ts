@@ -293,6 +293,7 @@ export interface SurveyStats {
   counts: Record<CategoryKey, number>
   conditionCounts: Record<ConditionKey, number>
   classCounts: Record<WalkabilityClass, number>
+  areaClassCounts: Record<WalkabilityClass, number>
   kawasanCounts: Record<string, number>
   lineCount: number
   lineLength: number
@@ -396,9 +397,14 @@ export function useSurveyData() {
     const counts = Object.fromEntries(CATEGORY_KEYS.map((key) => [key, 0])) as Record<CategoryKey, number>
     const conditionCounts = Object.fromEntries(CONDITION_KEYS.map((key) => [key, 0])) as Record<ConditionKey, number>
     const classCounts = Object.fromEntries(WI_CLASS_KEYS.map((key) => [key, 0])) as Record<WalkabilityClass, number>
+    const areaClassCounts = Object.fromEntries(WI_CLASS_KEYS.map((key) => [key, 0])) as Record<WalkabilityClass, number>
     const kawasanCounts: Record<string, number> = {}
     const timestamps: number[] = []
     const photoSet = new Set<string>()
+
+    for (const area of areas) {
+      if (area.properties.kelas) areaClassCounts[area.properties.kelas] += 1
+    }
 
     for (const feature of features) {
       const properties = feature.properties
@@ -419,6 +425,7 @@ export function useSurveyData() {
       counts,
       conditionCounts,
       classCounts,
+      areaClassCounts,
       kawasanCounts,
       lineCount: lines.length,
       lineLength: lines.reduce((total, line) => total + (line.properties.panjangM || 0), 0),
@@ -524,10 +531,33 @@ const dayFormatter = new Intl.DateTimeFormat('id-ID', {
   timeZone: 'Asia/Jakarta',
 })
 
+const dateOnlyMediumFormatter = new Intl.DateTimeFormat('id-ID', {
+  dateStyle: 'medium',
+  timeZone: 'Asia/Jakarta',
+})
+
+const jakartaTimeFormatter = new Intl.DateTimeFormat('en-GB', {
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false,
+  timeZone: 'Asia/Jakarta',
+})
+
+export function hasMissingClockTime(value: string): boolean {
+  if (!value) return false
+  const time = Date.parse(value)
+  if (!Number.isFinite(time)) return false
+  return jakartaTimeFormatter.format(time) === '00:00:00'
+}
+
 export function formatDateTime(value: string): string {
   if (!value) return '—'
   const time = Date.parse(value)
   if (!Number.isFinite(time)) return '—'
+  if (hasMissingClockTime(value)) {
+    return `${dateOnlyMediumFormatter.format(time)} (jam tidak tercatat)`
+  }
   return `${dateFormatter.format(time)} WIB`
 }
 
