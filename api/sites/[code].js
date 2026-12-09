@@ -1,5 +1,6 @@
 import { readAdminSession } from '../_lib/auth.js'
 import {
+  ensureSeededSites,
   firstPhoto,
   parseMultipart,
   photosForRow,
@@ -34,6 +35,7 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'GET') {
+      await ensureSeededSites()
       const existing = await findSiteByCode(code)
       if (!existing) {
         res.status(404).json({ error: 'Data survei tidak ditemukan.' })

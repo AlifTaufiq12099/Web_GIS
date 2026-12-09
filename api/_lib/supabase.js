@@ -13,14 +13,23 @@ export function hasSupabaseConfig() {
   return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY)
 }
 
-export async function supabaseRest(path, options = {}) {
-  const { url, key } = getSupabaseConfig()
+function buildSupabaseHeaders(key, extra = {}) {
   const headers = {
     apikey: key,
-    Authorization: `Bearer ${key}`,
+    ...extra,
+  }
+  if (!key.startsWith('sb_')) {
+    headers.Authorization = `Bearer ${key}`
+  }
+  return headers
+}
+
+export async function supabaseRest(path, options = {}) {
+  const { url, key } = getSupabaseConfig()
+  const headers = buildSupabaseHeaders(key, {
     'Content-Type': 'application/json',
     ...(options.headers ?? {}),
-  }
+  })
   const response = await fetch(`${url}/rest/v1/${path}`, {
     ...options,
     headers,
@@ -40,12 +49,10 @@ export async function uploadStorageObject(objectPath, buffer, contentType = 'ima
   const cleanPath = objectPath.replace(/^\/+/, '')
   const response = await fetch(`${url}/storage/v1/object/${BUCKET}/${cleanPath}`, {
     method: 'POST',
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
+    headers: buildSupabaseHeaders(key, {
       'Content-Type': contentType,
       'x-upsert': 'true',
-    },
+    }),
     body: buffer,
   })
   if (!response.ok) {
@@ -65,11 +72,7 @@ export async function removeStorageObjects(publicUrls) {
   if (!paths.length) return
   await fetch(`${url}/storage/v1/object/${BUCKET}`, {
     method: 'DELETE',
-    headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
-      'Content-Type': 'application/json',
-    },
+    headers: buildSupabaseHeaders(key, { 'Content-Type': 'application/json' }),
     body: JSON.stringify({ prefixes: paths }),
   }).catch(() => {})
 }
