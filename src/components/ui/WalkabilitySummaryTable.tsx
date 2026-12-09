@@ -145,6 +145,11 @@ export function WalkabilitySummaryTable({
           )}
         </table>
       </div>
+      <div className="border-t border-surface-container bg-surface-container-low/40 px-space-lg py-space-xs font-body-sm text-[11px] text-on-surface-variant">
+        <strong className="font-medium text-on-surface">Catatan:</strong> Jembatan berada di batas K1/K5 sehingga
+        dihitung di kedua kawasan pada tabel ({totalFacilities} fasilitas), sedangkan pada filter titik peta jembatan
+        tercatat pada K1 sehingga K5 menampilkan 1 titik.
+      </div>
     </div>
   )
 }

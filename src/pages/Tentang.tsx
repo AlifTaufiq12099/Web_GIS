@@ -37,8 +37,8 @@ const STEPS = [
 
 const WI_PARAMETERS = [
   { code: 'P1', name: 'Konflik jalur pejalan kaki', weight: 15, desc: 'Tingkat gangguan atau konflik antara pejalan kaki dan kendaraan bermotor.' },
-  { code: 'P2', name: 'Ketersediaan jalur pejalan kaki', weight: 25, desc: 'Keberadaan, kontinuitas, dan kelayakan fisik trotoar/jalur pedestrian.' },
-  { code: 'P3', name: 'Ketersediaan penyeberangan', weight: 10, desc: 'Ketersediaan zebra cross atau jembatan penyeberangan pada ruas jalan utama.' },
+  { code: 'P2', name: 'Ketersediaan jalur pejalan kaki', weight: 25, desc: 'Keberadaan, kontinuitas, dan kelayakan jalur pedestrian mengikuti pedoman penilaian (skor 4 = jalur ada dan terawat).' },
+  { code: 'P3', name: 'Ketersediaan penyeberangan', weight: 10, desc: 'Jarak rata-rata antar penyeberangan (panjang jalur ÷ jumlah penyeberangan).' },
   { code: 'P4', name: 'Keselamatan penyeberangan', weight: 10, desc: 'Visibilitas marka, rambu, dan tingkat keselamatan saat menyeberang.' },
   { code: 'P5', name: 'Perilaku pengendara', weight: 5, desc: 'Kepatuhan pengendara memberi prioritas kepada pejalan kaki.' },
   { code: 'P6', name: 'Fasilitas pendukung', weight: 10, desc: 'Kelengkapan penerangan, tempat duduk, peneduh, dan papan informasi.' },

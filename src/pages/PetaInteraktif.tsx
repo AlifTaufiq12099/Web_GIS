@@ -399,6 +399,7 @@ export function PetaInteraktif() {
                     value={kawasanFilter}
                     onChange={(event) => setKawasanFilter(event.target.value as 'all' | KawasanKey)}
                     className="h-8 w-full rounded-lg border border-surface-container bg-surface-container-low px-2 font-body-sm text-[11px] text-on-surface outline-none"
+                    title="Jembatan di batas K1/K5 tercatat di K1 sehingga K5 menampilkan 1 titik"
                   >
                     <option value="all">Semua</option>
                     {KAWASAN_KEYS.map((key) => (
@@ -409,6 +410,11 @@ export function PetaInteraktif() {
                   </select>
                 </label>
               </div>
+              {kawasanFilter === 'K5' && (
+                <p className="rounded bg-surface-container-low px-2 py-1 font-body-sm text-[10px] leading-snug text-on-surface-variant">
+                  Catatan: Jembatan di batas K1/K5 tercatat di titik K1, namun ikut dihitung dalam 2 fasilitas kawasan K5.
+                </p>
+              )}
             </div>
 
             <div className="flex items-center gap-1.5">
