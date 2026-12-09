@@ -246,6 +246,24 @@
   color: rgba(234, 241, 255, 0.65);
 }
 
+.leaflet-popup.gs-popup .leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  padding: 0;
+  box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.35);
+  border: 1px solid #e5eeff;
+}
+
+.leaflet-popup.gs-popup .leaflet-popup-content {
+  margin: 10px 12px;
+  line-height: 1.35;
+}
+
+.leaflet-popup.gs-popup .leaflet-popup-close-button {
+  top: 6px;
+  right: 6px;
+  color: #45464d;
+}
+
 .leaflet-bottom.leaflet-left {
   transition: left 300ms ease;
 }

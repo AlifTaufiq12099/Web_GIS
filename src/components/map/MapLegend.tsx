@@ -5,9 +5,16 @@ import {
   WI_CLASS_KEYS,
   WI_CLASS_META,
   type SurveyStats,
+  type WalkabilityClass,
 } from '../../data/survey'
 import { Icon } from '../ui/Icon'
 import { CategoryIcon } from '../ui/CategoryIcon'
+
+const WI_CLASS_RANGE: Record<WalkabilityClass, string> = {
+  Tinggi: '>70',
+  Sedang: '50–70',
+  Rendah: '<50',
+}
 
 interface MapLegendProps {
   stats: SurveyStats
@@ -90,7 +97,12 @@ export function MapLegend({ stats, open, onToggle, onClose }: MapLegendProps) {
                 return (
                   <div key={key} className="flex items-center gap-2 font-body-sm text-[11px] text-on-surface">
                     <span className="h-3 w-4 shrink-0 rounded-sm border" style={{ backgroundColor: meta.tint, borderColor: meta.color }} />
-                    <span>{key}</span>
+                    <span>
+                      {key}{' '}
+                      <span className="font-label-telemetry text-[9px] text-on-surface-variant">
+                        ({WI_CLASS_RANGE[key]})
+                      </span>
+                    </span>
                     <span className="ml-auto font-label-telemetry text-[9px] text-on-surface-variant">{stats.classCounts[key]}</span>
                   </div>
                 )

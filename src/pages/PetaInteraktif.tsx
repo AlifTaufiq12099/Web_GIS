@@ -17,6 +17,7 @@ import {
   KAWASAN_KEYS,
   KAWASAN_META,
   WI_CLASS_KEYS,
+  WI_CLASS_META,
   combineBounds,
   assetUrl,
   getAreaBounds,
@@ -188,6 +189,14 @@ export function PetaInteraktif() {
     setManualSelection({ kind: 'point', id: feature.properties.id })
     setLegendOpen(false)
     map?.flyTo(getFeatureLatLng(feature), Math.max(map.getZoom(), 16), { duration: 0.9 })
+    if (window.innerWidth < 768) setSidebarOpen(false)
+  }
+
+  const focusArea = (area: SurveyAreaFeature) => {
+    setManualSelection({ kind: 'area', id: area.properties.kode })
+    setLegendOpen(false)
+    const bounds = getAreaBounds(area)
+    if (map && bounds) map.flyToBounds(bounds, { padding: [48, 48], duration: 0.85 })
     if (window.innerWidth < 768) setSidebarOpen(false)
   }
 
@@ -421,10 +430,81 @@ export function PetaInteraktif() {
               </button>
             </div>
 
+            {classFilter !== 'all' && (
+              <div className="space-y-1.5 border-t border-surface-container-high/60 pt-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-label-badge text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
+                    Kawasan Kelas {classFilter} ({visibleAreas.length})
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setClassFilter('all')}
+                    className="inline-flex items-center gap-0.5 rounded bg-surface-container px-1.5 py-0.5 font-label-telemetry text-[9px] font-medium text-secondary transition-colors hover:bg-surface-container-high"
+                  >
+                    <Icon name="close" className="text-[11px]" />
+                    Hapus filter
+                  </button>
+                </div>
+                <div className="space-y-1">
+                  {visibleAreas.length === 0 ? (
+                    <p className="rounded-lg bg-surface-container-low px-2 py-2.5 text-center font-body-sm text-[11px] text-on-surface-variant">
+                      Tidak ada kawasan pada kelas WI ini.
+                    </p>
+                  ) : (
+                    visibleAreas.map((area) => {
+                      const wiMeta = WI_CLASS_META[area.properties.kelas]
+                      const pointCount = features.filter(
+                        (point) => point.properties.kawasanKode === area.properties.kode,
+                      ).length
+                      return (
+                        <button
+                          key={area.properties.kode}
+                          type="button"
+                          onClick={() => focusArea(area)}
+                          className={`flex w-full items-center gap-2 rounded-lg border px-2 py-1.5 text-left transition-colors hover:bg-surface-container-low ${
+                            selection?.kind === 'area' && selection.id === area.properties.kode
+                              ? 'border-secondary/40 bg-surface-container'
+                              : 'border-surface-container bg-surface-container-lowest'
+                          }`}
+                        >
+                          <span
+                            className="flex h-6 w-8 shrink-0 items-center justify-center rounded font-label-telemetry text-[10px] font-bold"
+                            style={{ color: wiMeta.color, backgroundColor: wiMeta.tint }}
+                          >
+                            {area.properties.kode}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate font-body-sm text-[11px] font-semibold text-on-surface">
+                              {area.properties.name}
+                            </span>
+                            <span className="block font-label-telemetry text-[9px] text-on-surface-variant">
+                              WI {area.properties.nilaiWi} · {pointCount} titik · {area.properties.jumlahFas} fasilitas
+                            </span>
+                          </span>
+                          <Icon name="arrow_forward" className="text-[14px] text-on-surface-variant" />
+                        </button>
+                      )
+                    })
+                  )}
+                </div>
+              </div>
+            )}
+
             <div className="space-y-1.5 border-t border-surface-container-high/60 pt-3">
-              <span className="font-label-badge text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
-                Hasil Filter Titik
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-label-badge text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant">
+                  Hasil Filter Titik ({filteredFeatures.length})
+                </span>
+                {(query || conditionFilter !== 'all' || classFilter !== 'all' || kawasanFilter !== 'all') && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="inline-flex items-center gap-0.5 font-label-telemetry text-[9px] font-medium text-secondary hover:underline"
+                  >
+                    Hapus filter
+                  </button>
+                )}
+              </div>
               <div className="max-h-56 space-y-1 overflow-y-auto pr-0.5">
                 {filteredFeatures.length === 0 && (
                   <p className="rounded-lg bg-surface-container-low px-2 py-3 text-center font-body-sm text-[11px] text-on-surface-variant">
@@ -606,6 +686,11 @@ export function PetaInteraktif() {
             <div className="absolute right-3 top-20 z-[650] sm:right-4">
               <SurveyInspector
                 selection={inspectorSelection}
+                allFeatures={features}
+                allLines={lines}
+                allAreas={areas}
+                onSelectPoint={focusFeature}
+                onSelectArea={focusArea}
                 onClose={closeInspector}
                 onOpenPhoto={selectedFeature ? () => setLightboxFeature(selectedFeature) : undefined}
               />

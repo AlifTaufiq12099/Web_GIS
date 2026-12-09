@@ -5,6 +5,7 @@ import {
   Marker,
   Polygon,
   Polyline,
+  Popup,
   ScaleControl,
   TileLayer,
   Tooltip,
@@ -12,9 +13,13 @@ import {
   useMapEvents,
 } from 'react-leaflet'
 import {
+  CATEGORY_META,
+  CONDITION_META,
   WI_CLASS_META,
+  assetUrl,
   combineBounds,
   formatCoordinate,
+  formatCoordinateDetail,
   getAreaBounds,
   getAreaCenter,
   getAreaLatLngs,
@@ -113,16 +118,17 @@ export function MapView({
   onMapReady,
 }: MapViewProps) {
   const basemapDefinition = BASEMAPS[basemap]
-  let initialBounds: Bounds | null = getBounds(features)
-  for (const line of lines) initialBounds = combineBounds(initialBounds, getLineBounds(line))
-  for (const area of areas) initialBounds = combineBounds(initialBounds, getAreaBounds(area))
+  let surveyBounds: Bounds | null = null
+  for (const area of areas) surveyBounds = combineBounds(surveyBounds, getAreaBounds(area))
+  for (const line of lines) surveyBounds = combineBounds(surveyBounds, getLineBounds(line))
+  const initialBounds: Bounds | null = surveyBounds ?? getBounds(features)
 
   return (
     <MapContainer
-      center={[0.5075, 101.448]}
-      zoom={13}
+      center={[0.5205, 101.4485]}
+      zoom={15}
       bounds={initialBounds ?? undefined}
-      boundsOptions={{ padding: [48, 48] }}
+      boundsOptions={{ padding: [28, 28], maxZoom: 15 }}
       zoomControl={false}
       scrollWheelZoom
       className="h-full w-full"
@@ -241,6 +247,9 @@ export function MapView({
       {features.map((feature) => {
         const [lat, lng] = getFeatureLatLng(feature)
         const active = feature.properties.id === selectedId
+        const catMeta = CATEGORY_META[feature.properties.category]
+        const condMeta = CONDITION_META[feature.properties.kondisi as ConditionKey] ?? CONDITION_META['Belum dinilai']
+        const wiMeta = feature.properties.kelasWi ? WI_CLASS_META[feature.properties.kelasWi] : null
         return (
           <Marker
             key={feature.properties.id}
@@ -261,6 +270,51 @@ export function MapView({
                 {feature.properties.id} · {feature.properties.categoryLabel} · {feature.properties.kondisi}
               </span>
             </Tooltip>
+            <Popup className="gs-popup" offset={[0, -28]} maxWidth={250} minWidth={210}>
+              <div className="space-y-1.5 font-body-sm text-on-surface">
+                {(feature.properties.thumb || feature.properties.photo) && (
+                  <img
+                    src={assetUrl(feature.properties.thumb || feature.properties.photo)}
+                    alt={feature.properties.name}
+                    className="h-24 w-full rounded-md object-cover"
+                    loading="lazy"
+                  />
+                )}
+                <div>
+                  <span className="block font-label-telemetry text-[9px] uppercase tracking-wider text-on-surface-variant">
+                    {feature.properties.id} · {feature.properties.kawasan}
+                  </span>
+                  <strong className="block font-headline-sm text-[12px] leading-snug text-on-surface">
+                    {feature.properties.name}
+                  </strong>
+                </div>
+                <div className="flex flex-wrap items-center gap-1">
+                  <span
+                    className="rounded px-1.5 py-0.5 font-label-telemetry text-[9px] font-semibold"
+                    style={{ color: catMeta.color, backgroundColor: catMeta.tint }}
+                  >
+                    {catMeta.short}
+                  </span>
+                  <span
+                    className="rounded px-1.5 py-0.5 font-label-telemetry text-[9px] font-semibold"
+                    style={{ color: condMeta.color, backgroundColor: condMeta.tint }}
+                  >
+                    {condMeta.label}
+                  </span>
+                  {wiMeta && (
+                    <span
+                      className="rounded px-1.5 py-0.5 font-label-telemetry text-[9px] font-semibold"
+                      style={{ color: wiMeta.color, backgroundColor: wiMeta.tint }}
+                    >
+                      WI {feature.properties.nilaiWi}
+                    </span>
+                  )}
+                </div>
+                <div className="font-label-telemetry text-[9px] text-on-surface-variant">
+                  {formatCoordinateDetail(lat, lng)}
+                </div>
+              </div>
+            </Popup>
           </Marker>
         )
       })}
