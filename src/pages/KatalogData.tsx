@@ -431,8 +431,8 @@ export function KatalogData() {
               </div>
               <p className="font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
                 Sebanyak <strong className="text-on-surface">{dominant.count} {dominantUnit} {dominant.label.toLowerCase()}</strong>{' '}
-                mendominasi inventaris. Fokus berikutnya adalah melengkapi atribut kondisi fasilitas
-                dan menghubungkannya dengan segmen pedestrian sekitar.
+                mendominasi inventaris titik survei. Data ini menjadi dasar evaluasi kelayakan
+                fasilitas pejalan kaki dan keterhubungannya dengan segmen pedestrian di tiap kawasan.
               </p>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-container">
                 <div

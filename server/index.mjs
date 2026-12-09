@@ -393,8 +393,8 @@ const toFeature = (row) => {
       kawasanKode: row.kawasan_kode,
       kawasan: area?.name ?? (row.kawasan_kode === 'LUAR' ? 'Luar kawasan' : ''),
       kondisi: row.kondisi,
-      nilaiWi: Number(row.nilai_wi) || 0,
-      kelasWi: row.kelas_wi,
+      nilaiWi: Number(area?.nilaiWi) || Number(row.nilai_wi) || 0,
+      kelasWi: area?.kelas || row.kelas_wi || '',
       skor: {
         k1: Number(row.k1) || 0,
         k2: Number(row.k2) || 0,

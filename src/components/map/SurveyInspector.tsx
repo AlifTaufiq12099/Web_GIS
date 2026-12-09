@@ -46,11 +46,11 @@ const WI_PARAM_LABELS = [
   'Keamanan',
 ]
 
-const SCORE_CRITERIA: { key: 'k1' | 'k2' | 'k3' | 'k4'; label: string; desc: string }[] = [
-  { key: 'k1', label: 'K1', desc: 'Kondisi Fisik' },
-  { key: 'k2', label: 'K2', desc: 'Keamanan' },
-  { key: 'k3', label: 'K3', desc: 'Kenyamanan' },
-  { key: 'k4', label: 'K4', desc: 'Aksesibilitas' },
+const SCORE_CRITERIA: { key: 'k1' | 'k2' | 'k3' | 'k4'; label: string; desc: string; max: number }[] = [
+  { key: 'k1', label: 'K1', desc: 'Kondisi Utama', max: 2 },
+  { key: 'k2', label: 'K2', desc: 'Kelengkapan', max: 1 },
+  { key: 'k3', label: 'K3', desc: 'Bebas Hambatan', max: 1 },
+  { key: 'k4', label: 'K4', desc: 'Ubin Pemandu', max: 1 },
 ]
 
 function distanceMeters(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -91,26 +91,33 @@ function WiBadge({ nilai, kelas }: { nilai: number; kelas: string }) {
 }
 
 function ScoreBars({ skor }: { skor: { k1: number; k2: number; k3: number; k4: number } }) {
+  const total = skor.k1 + skor.k2 + skor.k3 + skor.k4
   return (
-    <div className="grid grid-cols-2 gap-1.5">
-      {SCORE_CRITERIA.map((item) => (
-        <div
-          key={item.key}
-          className="flex items-center justify-between gap-1 rounded bg-surface-container-low px-2 py-1.5"
-          title={`${item.label}: ${item.desc} (${skor[item.key]}/5)`}
-        >
-          <div className="min-w-0">
-            <span className="block font-label-telemetry text-[8px] font-semibold uppercase text-secondary">
-              {item.label}
+    <div className="space-y-1.5">
+      <div className="grid grid-cols-2 gap-1.5">
+        {SCORE_CRITERIA.map((item) => (
+          <div
+            key={item.key}
+            className="flex items-center justify-between gap-1 rounded bg-surface-container-low px-2 py-1.5"
+            title={`${item.label}: ${item.desc} (${skor[item.key]}/${item.max})`}
+          >
+            <div className="min-w-0">
+              <span className="block font-label-telemetry text-[8px] font-semibold uppercase text-secondary">
+                {item.label}
+              </span>
+              <span className="block truncate font-body-sm text-[9px] text-on-surface-variant">{item.desc}</span>
+            </div>
+            <span className="font-headline-sm text-[13px] font-bold text-on-surface">
+              {skor[item.key]}
+              <span className="font-label-telemetry text-[8px] font-normal text-on-surface-variant">/{item.max}</span>
             </span>
-            <span className="block truncate font-body-sm text-[9px] text-on-surface-variant">{item.desc}</span>
           </div>
-          <span className="font-headline-sm text-[13px] font-bold text-on-surface">
-            {skor[item.key]}
-            <span className="font-label-telemetry text-[8px] font-normal text-on-surface-variant">/5</span>
-          </span>
-        </div>
-      ))}
+        ))}
+      </div>
+      <div className="flex items-center justify-between rounded bg-surface-container/60 px-2 py-1 font-label-telemetry text-[9px]">
+        <span className="text-on-surface-variant">Total skor rubrik</span>
+        <span className="font-semibold text-on-surface">{total} / 5</span>
+      </div>
     </div>
   )
 }
@@ -553,7 +560,7 @@ function AreaBody({
           value={totalLineLengthM > 0 ? `${crossingsPerKm} / km (${crossingCount} titik)` : `${crossingCount} titik`}
         />
         <Row label="Total fasilitas" value={String(properties.jumlahFas)} />
-        <Row label="Layak / Cukup / Buruk" value={`${properties.jmlLayak} / ${properties.jmlCukup} / ${properties.jmlTidak}`} />
+        <Row label="Layak / Cukup / Tidak Layak" value={`${properties.jmlLayak} / ${properties.jmlCukup} / ${properties.jmlTidak}`} />
       </dl>
 
       <div className="flex h-2 w-full overflow-hidden rounded-full bg-surface-container">

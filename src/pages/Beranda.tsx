@@ -62,7 +62,7 @@ export function Beranda() {
             <span>Kota Pekanbaru</span>
           </div>
           <div className="flex flex-wrap items-center gap-space-md">
-            <span className="font-medium text-secondary">{error ? 'Data offline' : '100% In Sync'}</span>
+            <span className="font-medium text-secondary">{error ? 'Data offline' : 'Data Aktif'}</span>
             <span className="text-outline-variant">•</span>
             <span>{stats.total} Titik Terverifikasi</span>
           </div>
@@ -104,7 +104,7 @@ export function Beranda() {
             <div className="mt-space-xl flex w-full flex-wrap items-center gap-space-lg border-t border-surface-container-high/60 pt-space-md font-label-telemetry text-label-telemetry text-on-surface-variant">
               <div className="flex items-center gap-space-xs">
                 <Icon name="check_circle" className="text-[15px] text-secondary" />
-                <span>Standar Permen PUPR</span>
+                <span>Indeks Walkability (9 Parameter)</span>
               </div>
               <div className="flex items-center gap-space-xs">
                 <Icon name="route" className="text-[15px] text-secondary" />
@@ -122,7 +122,7 @@ export function Beranda() {
               <div className="flex items-center justify-between font-label-spatial text-label-spatial text-on-surface-variant">
                 <span className="font-semibold uppercase tracking-wider text-on-surface">Radar Spasial Kota</span>
                 <span className="flex items-center gap-1 font-medium text-secondary">
-                  <span className="h-1.5 w-1.5 rounded-full bg-secondary" /> Live Telemetry
+                  <span className="h-1.5 w-1.5 rounded-full bg-secondary" /> Ringkasan Spasial
                 </span>
               </div>
               <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-surface-container-high/40 bg-surface-container-lowest p-1.5">

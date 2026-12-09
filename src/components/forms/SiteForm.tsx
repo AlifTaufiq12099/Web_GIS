@@ -110,10 +110,10 @@ export function SiteForm({
   const categoryMeta = CATEGORY_META[category]
   const totalScore = k1 + k2 + k3 + k4
   const scoreFields = [
-    { key: 'k1', label: 'K1', value: k1, set: setK1 },
-    { key: 'k2', label: 'K2', value: k2, set: setK2 },
-    { key: 'k3', label: 'K3', value: k3, set: setK3 },
-    { key: 'k4', label: 'K4', value: k4, set: setK4 },
+    { key: 'k1', label: 'K1 · Kondisi Utama', max: 2, value: k1, set: setK1 },
+    { key: 'k2', label: 'K2 · Kelengkapan', max: 1, value: k2, set: setK2 },
+    { key: 'k3', label: 'K3 · Bebas Hambatan', max: 1, value: k3, set: setK3 },
+    { key: 'k4', label: 'K4 · Ubin Pemandu', max: 1, value: k4, set: setK4 },
   ]
 
   const handleNewPhotos = (files: FileList | null) => {
@@ -286,21 +286,23 @@ export function SiteForm({
 
               <div className="flex flex-col gap-1.5">
                 <div className="flex items-center justify-between">
-                  <span className={labelClass}>Skor Penilaian (0-5)</span>
-                  <span className="font-label-telemetry text-[10px] text-secondary">Total {totalScore}</span>
+                  <span className={labelClass}>Rubrik Skor Fasilitas (K1–K4)</span>
+                  <span className="font-label-telemetry text-[10px] text-secondary">Total {totalScore} / 5</span>
                 </div>
                 <div className="grid grid-cols-2 gap-space-sm sm:grid-cols-4">
                   {scoreFields.map((field) => (
                     <label key={field.key} className="flex flex-col gap-1">
-                      <span className="font-label-telemetry text-[10px] uppercase text-on-surface-variant">
-                        {field.label}
+                      <span className="font-label-telemetry text-[9px] uppercase text-on-surface-variant">
+                        {field.label} (maks {field.max})
                       </span>
                       <input
                         type="number"
                         min={0}
-                        max={5}
+                        max={field.max}
                         value={field.value}
-                        onChange={(event) => field.set(Number(event.target.value))}
+                        onChange={(event) =>
+                          field.set(Math.max(0, Math.min(field.max, Number(event.target.value) || 0)))
+                        }
                         className={inputClass}
                       />
                     </label>

@@ -90,8 +90,8 @@ export function toFeature(row) {
       kawasanKode: row.kawasan_kode || '',
       kawasan: area?.name ?? 'Di luar kawasan',
       kondisi: CONDITION_KEYS.has(row.kondisi) ? row.kondisi : 'Belum dinilai',
-      nilaiWi: Number(row.nilai_wi) || Number(area?.nilaiWi) || 0,
-      kelasWi: row.kelas_wi || area?.kelas || '',
+      nilaiWi: Number(area?.nilaiWi) || Number(row.nilai_wi) || 0,
+      kelasWi: area?.kelas || row.kelas_wi || '',
       skor: {
         k1: Number(row.k1) || 0,
         k2: Number(row.k2) || 0,

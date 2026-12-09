@@ -31,7 +31,7 @@ export function WalkabilitySummaryTable({
             </h3>
           </div>
           <p className="mt-0.5 font-body-sm text-[12px] text-on-surface-variant">
-            Rekapitulasi jumlah fasilitas, kondisi buruk (tidak layak), skor WI, dan klasifikasi 5 kawasan survei.
+            Rekapitulasi jumlah fasilitas, kondisi tidak layak, skor WI, dan klasifikasi 5 kawasan survei.
           </p>
         </div>
         {!compact && (
@@ -52,7 +52,7 @@ export function WalkabilitySummaryTable({
               <th className="px-space-md py-space-sm">Kode</th>
               <th className="px-space-md py-space-sm">Kawasan</th>
               <th className="px-space-md py-space-sm text-right">Jumlah Fasilitas</th>
-              <th className="px-space-md py-space-sm text-right">Kondisi Buruk</th>
+              <th className="px-space-md py-space-sm text-right">Tidak Layak</th>
               <th className="px-space-md py-space-sm text-right">Nilai WI</th>
               <th className="px-space-md py-space-sm text-right">Kelas</th>
             </tr>
