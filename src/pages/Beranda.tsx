@@ -85,9 +85,9 @@ export function Beranda() {
               </div>
               <div className="relative aspect-square w-full overflow-hidden rounded-lg border border-surface-container-high/40 bg-surface-container-lowest p-1.5">
                 <img
-                  src="public/images/halte-bsi-cempedak-kencana.webp"
-                  alt="Preview lokasi survei"
-                  className="h-full w-full rounded object-cover"
+                  src="/images/tim-geosurvei.webp"
+                  alt="Tim GeoSurvei Pekanbaru"
+                  className="h-full w-full rounded object-cover object-[50%_42%]"
                 />
                 <div className="pointer-events-none absolute bottom-3 left-3 rounded border border-surface-container-high bg-surface px-space-xs py-0.5 font-label-telemetry text-[10px] text-on-surface">
                   LAT: 0.5075 | LNG: 101.4480
