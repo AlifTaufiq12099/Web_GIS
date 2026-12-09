@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { CRUD_ENABLED } from '../../data/config'
+import { useAuth } from '../../data/auth'
 import {
   CATEGORY_META,
   CONDITION_META,
@@ -136,6 +136,7 @@ export function SurveyInspector({ selection, onClose, onOpenPhoto }: SurveyInspe
 }
 
 function PointBody({ feature, onOpenPhoto }: { feature: SurveyFeature; onOpenPhoto?: () => void }) {
+  const { isAdmin } = useAuth()
   const properties = feature.properties
   const [lng, lat] = feature.geometry.coordinates
   const photos = properties.photos ?? []
@@ -199,7 +200,7 @@ function PointBody({ feature, onOpenPhoto }: { feature: SurveyFeature; onOpenPho
               Lihat Foto
             </button>
           )}
-          {CRUD_ENABLED && (
+          {isAdmin && (
             <Link
               to={`/edit/${properties.id}`}
               className="inline-flex items-center justify-center gap-1 rounded border border-surface-container-high px-2 py-1.5 font-body-sm text-[11px] text-on-surface transition-colors hover:bg-surface-container"

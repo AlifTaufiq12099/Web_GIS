@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { CategoryIcon } from '../components/ui/CategoryIcon'
 import { Icon } from '../components/ui/Icon'
-import { CRUD_ENABLED } from '../data/config'
+import { useAuth } from '../data/auth'
 import {
   CATEGORY_KEYS,
   CATEGORY_META,
@@ -35,6 +35,7 @@ const STEPS = [
 ]
 
 export function Tentang() {
+  const { isAdmin } = useAuth()
   const { stats } = useSurveyData()
 
   const statsCards = [
@@ -231,7 +232,7 @@ export function Tentang() {
               <div><span className="text-on-surface-variant">$</span> npm run start</div>
             </div>
             <div className="mt-space-md flex flex-wrap gap-space-xs">
-              {CRUD_ENABLED && (
+              {isAdmin && (
                 <Link
                   to="/tambah"
                   className="inline-flex items-center gap-1.5 rounded bg-primary px-3 py-2 font-body-sm text-[12px] font-semibold text-on-primary transition-colors hover:bg-primary-container"

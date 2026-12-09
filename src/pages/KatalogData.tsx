@@ -4,7 +4,7 @@ import { PhotoLightbox } from '../components/map/PhotoLightbox'
 import { CategoryIcon } from '../components/ui/CategoryIcon'
 import { Icon } from '../components/ui/Icon'
 import { deleteSite } from '../data/api'
-import { CRUD_ENABLED } from '../data/config'
+import { useAuth } from '../data/auth'
 import {
   CATEGORY_KEYS,
   CATEGORY_META,
@@ -82,6 +82,7 @@ function formatLengthMeters(value: number) {
 }
 
 export function KatalogData() {
+  const { isAdmin } = useAuth()
   const { features, stats, loading, error, refresh } = useSurveyData()
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -279,7 +280,7 @@ export function KatalogData() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-space-xs">
-            {CRUD_ENABLED && (
+            {isAdmin && (
               <Link
                 to="/tambah"
                 className="flex items-center gap-space-xs rounded-lg bg-primary px-space-md py-space-sm font-body-sm text-body-sm text-on-primary transition-colors hover:bg-primary-container"
@@ -766,7 +767,7 @@ export function KatalogData() {
                           >
                             <Icon name="my_location" className="text-[18px]" />
                           </button>
-                          {CRUD_ENABLED && (
+                          {isAdmin && (
                             <>
                               <Link
                                 to={`/edit/${feature.properties.id}`}

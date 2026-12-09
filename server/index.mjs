@@ -1,6 +1,7 @@
 import express from 'express'
 import multer from 'multer'
 import sharp from 'sharp'
+import { createHmac, timingSafeEqual } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, unlinkSync } from 'node:fs'
 import path from 'node:path'
@@ -16,6 +17,61 @@ const pointSeedFile = path.join(rootDir, 'public', 'data', 'walkability-points.g
 const areaSeedFile = path.join(rootDir, 'public', 'data', 'walkability-areas.geojson')
 const dbPath = path.join(dataDir, 'geosurvei.db')
 const port = Number(process.env.PORT ?? 3001)
+const host = process.env.HOST ?? (process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1')
+const ADMIN_USERNAME = (process.env.ADMIN_USERNAME ?? 'admin').trim()
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? 'geosurvei2026'
+const AUTH_SECRET =
+  process.env.AUTH_SECRET ??
+  createHmac('sha256', 'geosurvei-pekanbaru-auth').update(`${ADMIN_USERNAME}:${ADMIN_PASSWORD}`).digest('hex')
+const TOKEN_TTL_MS = 24 * 60 * 60 * 1000
+const CORS_ORIGIN = (process.env.CORS_ORIGIN ?? '').trim()
+
+function safeEqual(a, b) {
+  const bufA = Buffer.from(String(a ?? ''), 'utf8')
+  const bufB = Buffer.from(String(b ?? ''), 'utf8')
+  if (bufA.length !== bufB.length) return false
+  return timingSafeEqual(bufA, bufB)
+}
+
+function signToken(username) {
+  const payload = Buffer.from(
+    JSON.stringify({ sub: username, exp: Date.now() + TOKEN_TTL_MS }),
+    'utf8',
+  ).toString('base64url')
+  const sig = createHmac('sha256', AUTH_SECRET).update(payload).digest('base64url')
+  return { token: `${payload}.${sig}`, expiresAt: new Date(Date.now() + TOKEN_TTL_MS).toISOString() }
+}
+
+function verifyToken(token) {
+  if (!token || typeof token !== 'string') return null
+  const parts = token.split('.')
+  if (parts.length !== 2) return null
+  const [payload, sig] = parts
+  const expected = createHmac('sha256', AUTH_SECRET).update(payload).digest('base64url')
+  if (!safeEqual(sig, expected)) return null
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'))
+    if (!parsed?.sub || !parsed?.exp || Date.now() > Number(parsed.exp)) return null
+    return { username: String(parsed.sub), exp: Number(parsed.exp) }
+  } catch {
+    return null
+  }
+}
+
+function readBearerToken(request) {
+  const header = String(request.headers.authorization ?? '')
+  return header.startsWith('Bearer ') ? header.slice(7).trim() : ''
+}
+
+function requireAdmin(request, response, next) {
+  const session = verifyToken(readBearerToken(request))
+  if (!session) {
+    response.status(401).json({ error: 'Akses ditolak. Silakan login sebagai admin terlebih dahulu.' })
+    return
+  }
+  request.admin = session
+  next()
+}
 
 mkdirSync(dataDir, { recursive: true })
 mkdirSync(uploadsDir, { recursive: true })
@@ -483,6 +539,18 @@ function readPayload(body) {
 
 const app = express()
 app.disable('x-powered-by')
+app.use((request, response, next) => {
+  if (CORS_ORIGIN) {
+    response.setHeader('Access-Control-Allow-Origin', CORS_ORIGIN)
+    response.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization')
+    response.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
+    if (request.method === 'OPTIONS') {
+      response.status(204).end()
+      return
+    }
+  }
+  next()
+})
 app.use(express.json({ limit: '2mb' }))
 app.use('/uploads', express.static(uploadsDir, { maxAge: '7d' }))
 
@@ -507,6 +575,30 @@ app.get('/api/health', (_request, response) => {
   response.json({ ok: true, total: Number(total.total) })
 })
 
+app.post('/api/auth/login', (request, response) => {
+  const username = String(request.body?.username ?? '').trim()
+  const password = String(request.body?.password ?? '')
+  if (!username || !password) {
+    response.status(400).json({ error: 'Username dan password wajib diisi.' })
+    return
+  }
+  if (!safeEqual(username, ADMIN_USERNAME) || !safeEqual(password, ADMIN_PASSWORD)) {
+    response.status(401).json({ error: 'Username atau password salah.' })
+    return
+  }
+  const { token, expiresAt } = signToken(ADMIN_USERNAME)
+  response.json({ token, username: ADMIN_USERNAME, expiresAt })
+})
+
+app.get('/api/auth/me', (request, response) => {
+  const session = verifyToken(readBearerToken(request))
+  if (!session) {
+    response.status(401).json({ authenticated: false })
+    return
+  }
+  response.json({ authenticated: true, username: session.username })
+})
+
 app.get('/api/sites', (_request, response) => {
   response.json(collection())
 })
@@ -520,7 +612,7 @@ app.get('/api/sites/:code', (request, response) => {
   response.json(toFeature(row))
 })
 
-app.post('/api/sites', upload.array('photos', 8), asyncRoute(async (request, response) => {
+app.post('/api/sites', requireAdmin, upload.array('photos', 8), asyncRoute(async (request, response) => {
   const payload = readPayload(request.body)
   const files = request.files ?? []
   const photoItems = await Promise.all(
@@ -568,7 +660,7 @@ app.post('/api/sites', upload.array('photos', 8), asyncRoute(async (request, res
   response.status(201).json(toFeature(row))
 }))
 
-app.put('/api/sites/:code', upload.array('photos', 8), asyncRoute(async (request, response) => {
+app.put('/api/sites/:code', requireAdmin, upload.array('photos', 8), asyncRoute(async (request, response) => {
   const existing = db.prepare('SELECT * FROM sites WHERE code = ?').get(request.params.code)
   if (!existing) {
     response.status(404).json({ error: 'Data survei tidak ditemukan.' })
@@ -642,7 +734,7 @@ app.put('/api/sites/:code', upload.array('photos', 8), asyncRoute(async (request
   response.json(toFeature(row))
 }))
 
-app.delete('/api/sites/:code', (request, response) => {
+app.delete('/api/sites/:code', requireAdmin, (request, response) => {
   const existing = db.prepare('SELECT * FROM sites WHERE code = ?').get(request.params.code)
   if (!existing) {
     response.status(404).json({ error: 'Data survei tidak ditemukan.' })
@@ -670,7 +762,7 @@ app.use((error, _request, response, _next) => {
   response.status(status).json({ error: error.message || 'Terjadi kesalahan pada server.' })
 })
 
-app.listen(port, '127.0.0.1', () => {
-  console.log(`Walkability API berjalan di http://127.0.0.1:${port}`)
+app.listen(port, host, () => {
+  console.log(`Walkability API berjalan di http://${host}:${port}`)
   console.log(`Database SQLite: ${dbPath}`)
 })

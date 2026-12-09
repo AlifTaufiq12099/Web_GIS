@@ -8,7 +8,7 @@ import { SurveyInspector, type InspectorSelection } from '../components/map/Surv
 import { BASEMAPS, type BasemapKey } from '../components/map/basemaps'
 import { Icon } from '../components/ui/Icon'
 import { CategoryIcon } from '../components/ui/CategoryIcon'
-import { CRUD_ENABLED } from '../data/config'
+import { useAuth } from '../data/auth'
 import {
   CATEGORY_KEYS,
   CATEGORY_META,
@@ -50,6 +50,7 @@ const allCategoriesActive = () =>
 const defaultLayers: LayerState = { points: true, lines: true, boundaries: true, wi: true }
 
 export function PetaInteraktif() {
+  const { isAdmin } = useAuth()
   const { features, lines, areas, stats, loading, error } = useSurveyData()
   const [searchParams, setSearchParams] = useSearchParams()
   const focusId = searchParams.get('focus')
@@ -558,7 +559,7 @@ export function PetaInteraktif() {
                 </span>
               </div>
               <div className="flex items-center gap-1 rounded-xl border border-surface-container bg-surface-container-lowest/90 p-1 shadow-sm backdrop-blur-md">
-                {CRUD_ENABLED && (
+                {isAdmin && (
                   <>
                     <Link
                       to="/tambah"
