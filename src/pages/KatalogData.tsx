@@ -51,38 +51,6 @@ function csvCell(value: string | number) {
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
-function distanceMeters(lat1: number, lng1: number, lat2: number, lng2: number) {
-  const radius = 6371000
-  const toRad = (value: number) => (value * Math.PI) / 180
-  const phi1 = toRad(lat1)
-  const phi2 = toRad(lat2)
-  const deltaPhi = toRad(lat2 - lat1)
-  const deltaLambda = toRad(lng2 - lng1)
-  const a =
-    Math.sin(deltaPhi / 2) ** 2 +
-    Math.cos(phi1) * Math.cos(phi2) * Math.sin(deltaLambda / 2) ** 2
-  return 2 * radius * Math.asin(Math.sqrt(a))
-}
-
-function uniqueBridgeCount(features: SurveyFeature[]) {
-  const bridges = features.filter((feature) => feature.properties.category === 'jembatan')
-  const unique: SurveyFeature[] = []
-  for (const bridge of bridges) {
-    const [lng, lat] = bridge.geometry.coordinates
-    const duplicate = unique.some((existing) => {
-      const [existingLng, existingLat] = existing.geometry.coordinates
-      return distanceMeters(lat, lng, existingLat, existingLng) < 60
-    })
-    if (!duplicate) unique.push(bridge)
-  }
-  return unique.length
-}
-
-function formatLengthMeters(value: number) {
-  if (value >= 1000) return `${(value / 1000).toFixed(2).replace('.', ',')} km`
-  return `${Math.round(value)} m`
-}
-
 export function KatalogData() {
   const { isAdmin } = useAuth()
   const { features, areas, stats, loading, error, refresh } = useSurveyData()
@@ -165,34 +133,16 @@ export function KatalogData() {
   const currentPage = Math.min(page, totalPages)
   const pageFeatures = filteredFeatures.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
 
-  const distribution = useMemo(() => {
-    const bridgeCount = uniqueBridgeCount(features)
-    const lengthLabel = formatLengthMeters(stats.lineLength)
-    return CATEGORY_KEYS.map((key) => {
-      if (key === 'trotoar') {
-        return {
-          key,
-          label: 'Trotoar',
-          count: stats.lineCount,
-          detail: `${stats.lineCount} ruas / ${lengthLabel}`,
-        }
-      }
-      if (key === 'jembatan') {
-        return {
-          key,
-          label: 'Jembatan',
-          count: bridgeCount,
-          detail: `${bridgeCount}`,
-        }
-      }
-      return {
+  const distribution = useMemo(
+    () =>
+      CATEGORY_KEYS.map((key) => ({
         key,
         label: CATEGORY_META[key].short,
         count: stats.counts[key],
         detail: `${stats.counts[key]}`,
-      }
-    })
-  }, [features, stats])
+      })),
+    [stats],
+  )
 
   const distributionTotal = distribution.reduce((total, item) => total + item.count, 0)
   const dominant = distribution.reduce(
@@ -202,8 +152,8 @@ export function KatalogData() {
   const dominantPercent = distributionTotal
     ? Math.round((dominant.count / distributionTotal) * 100)
     : 0
-  const dominantUnit = dominant.key === 'trotoar' ? 'ruas' : dominant.key === 'jembatan' ? 'objek' : 'titik'
-  const penyeberangan = stats.counts.zebra + uniqueBridgeCount(features)
+  const dominantUnit = 'titik'
+  const penyeberangan = stats.counts.zebra + stats.counts.jembatan
   const photoPercent = stats.total ? Math.round((stats.withPhoto / stats.total) * 100) : 0
 
   const resetFilters = () => {
@@ -361,7 +311,7 @@ export function KatalogData() {
               <div className="flex items-baseline justify-between font-label-telemetry text-label-telemetry">
                 <span className="font-headline-md font-bold text-on-surface">
                   {loading ? '…' : distributionTotal}{' '}
-                  <span className="font-body-sm font-normal text-on-surface-variant">Objek Terinventaris</span>
+                  <span className="font-body-sm font-normal text-on-surface-variant">Titik Terinventaris</span>
                 </span>
                 <span className="font-semibold text-secondary">
                   {loading ? '…' : `${photoPercent}% Titik Berfoto`}
