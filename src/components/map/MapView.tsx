@@ -261,7 +261,6 @@ export function MapView({
             )}
             keyboard
             title={feature.properties.name}
-            eventHandlers={{ click: () => onSelectPoint(feature) }}
             zIndexOffset={active ? 1000 : 0}
           >
             <Tooltip direction="top" offset={[0, -34]} opacity={1} className="gs-tooltip">
@@ -313,6 +312,17 @@ export function MapView({
                 <div className="font-label-telemetry text-[9px] text-on-surface-variant">
                   {formatCoordinateDetail(lat, lng)}
                 </div>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    onSelectPoint(feature)
+                  }}
+                  className="mt-1 flex w-full items-center justify-center gap-1 rounded-lg bg-primary px-2.5 py-1.5 font-body-sm text-[11px] font-semibold text-on-primary transition-colors hover:bg-primary-container"
+                >
+                  <span>Selengkapnya</span>
+                  <span aria-hidden="true">→</span>
+                </button>
               </div>
             </Popup>
           </Marker>
